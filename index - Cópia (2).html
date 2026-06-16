@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Ponte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      background-color: #FFF6E8;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px;
+      height: 700px;
+      background-color: #F3F1EE;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-gradient-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100vw;
+      height: 80vh;
+      background: linear-gradient(to bottom, transparent 0%, #FFF6E8 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-left {
+      width: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 60px 80px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero-left-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 420px;
+    }
+
+    .hero-logo {
+      height: 50px;
+      margin-bottom: 28px;
+    }
+
+    .hero-h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      font-size: 36px;
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      background: linear-gradient(65deg, #390202, #606060);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-p {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 28px;
+      max-width: 360px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 400;
+      padding: 11px 22px;
+      border: none;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 4px 40px rgba(0, 0, 0, 0.18);
+      letter-spacing: 0.02em;
+    }
+
+    .btn-primary {
+      background-color: #BC2E27;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: #a32620;
+    }
+
+    .btn-secondary {
+      background-color: #fff;
+      color: #1a1a1a;
+    }
+
+    .btn-secondary:hover {
+      background-color: #f5f0e8;
+    }
+
+    .hero-right {
+      width: 50%;
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .hero-nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 48px;
+      padding: 24px 80px;
+      z-index: 4;
+    }
+
+    .hero-nav a {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      color: #1a1a1a;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-nav a:hover {
+      color: #BC2E27;
+    }
+    /* ── Section 2 ── */
+    .section2 {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      background-color: #FFF6E8;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .section2-left {
+      width: 50%;
+      flex-shrink: 0;
+      z-index: 1;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .section2-left img {
+      width: auto;
+      height: 80%;
+      display: block;
+    }
+
+    .section2-right {
+      width: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 60px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section2-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 420px;
+    }
+
+    .section2-h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      font-size: 36px;
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      background: linear-gradient(65deg, #390202, #606060);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section2-p {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 16px;
+      max-width: 360px;
+    }
+
+    .section2-stats {
+      display: flex;
+      gap: 32px;
+      align-items: baseline;
+      margin-top: 8px;
+      margin-bottom: 28px;
+    }
+
+    .stat {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .stat-number {
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    /* ── Section 5 ── */
+    .section5 {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      background-color: #FFF6E8;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .section5-left {
+      width: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 60px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section5-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 380px;
+    }
+
+    .section5-h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      font-size: 36px;
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      background: linear-gradient(65deg, #390202, #606060);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section5-h2 {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      color: #1a1a1a;
+      text-transform: capitalize;
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+
+    .section5-p {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .section5-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section5-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section5-list li img {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      opacity: 0.6;
+    }
+
+    .section5-list li p {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .section5-right {
+      width: 30%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .carousel-nav-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 1px solid #bbb;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 200ms ease;
+      z-index: 2;
+    }
+
+    .carousel-nav-btn p {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 12px;
+      color: #555;
+      text-align: center;
+    }
+
+    .carousel-nav-btn:hover {
+      border-color: #BC2E27;
+    }
+
+    .carousel-nav-btn:hover p {
+      color: #BC2E27;
+    }
+
+    .section5-bottle-wrapper {
+      position: relative;
+      height: 60vh;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section5-bottle {
+      position: absolute;
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    @keyframes textReveal {
+      from {
+        transform: translateY(8px);
+        opacity: 0;
+        filter: blur(4px);
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+        filter: blur(0);
+      }
+    }
+
+    /* ── Section 7 ── */
+    .section7 {
+      position: relative;
+      background-color: #FFF6E8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .section7-form-wrapper {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 80px 40px 60px;
+      width: 100%;
+    }
+
+    .section7-h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      font-size: 36px;
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      text-align: center;
+      background: linear-gradient(65deg, #390202, #606060);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section7-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 12px;
+      color: #888;
+      letter-spacing: 0.02em;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: rgba(0, 0, 0, 0.06);
+      border: none;
+      border-radius: 4px;
+      padding: 10px 14px;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      color: #1a1a1a;
+      outline: none;
+      width: 100%;
+    }
+
+    .form-group textarea {
+      height: 100px;
+      resize: vertical;
+    }
+
+    .section7-submit {
+      margin-top: 4px;
+      align-self: center;
+    }
+
+    .section7-footer {
+      position: relative;
+      z-index: 0;
+      width: 100%;
+      margin-top: auto;
+      line-height: 0;
+    }
+
+    .section7-footer img {
+      width: 100%;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <nav class="hero-nav">
+      <a href="#">about</a>
+      <a href="#">store</a>
+      <a href="#">faq</a>
+      <a href="#">contact</a>
+    </nav>
+
+    <div class="hero-circle"></div>
+    <div class="hero-gradient-overlay"></div>
+
+    <div class="hero-left">
+      <div class="hero-left-content">
+        <img src="logo.png" alt="A Ponte Logo" class="hero-logo" />
+        <h1 class="hero-h1">A ponte comercial e cultural entre Portugal, Canadá e África.</h1>
+        <p class="hero-p">A PONTE connects curated Portuguese wines with restaurants, hotels, distributors and new international markets through export, storytelling and digital innovation.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary">reserve já</button>
+          <button class="btn btn-secondary">our collection</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <img src="garrafas.png" alt="Wine bottles" />
+    </div>
+  </section>
+
+  <section class="section2">
+    <div class="hero-circle"></div>
+
+    <div class="section2-left">
+      <img src="plane-wine.png" alt="Pouring wine" />
+    </div>
+
+    <div class="section2-right">
+      <div class="section2-content">
+        <h1 class="section2-h1">De Portugal à sua mesa</h1>
+        <p class="section2-p">Portugal's wine heritage is built on historic regions, native grape varieties and centuries of winemaking tradition.</p>
+        <p class="section2-p">Through a curated export process, from careful selection to logistics, we bring premium wine from the most respected Portuguese producers to restaurants, hotels and distributors across Africa and North America.</p>
+        <div class="section2-stats">
+          <span class="stat"><span class="stat-number">8</span> countries</span>
+          <span class="stat"><span class="stat-number">20+</span> wine brands</span>
+          <span class="stat"><span class="stat-number">9</span> partnerships</span>
+        </div>
+        <div class="hero-buttons">
+          <button class="btn btn-primary">reserve já</button>
+          <button class="btn btn-secondary">our collection</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section5">
+    <div class="hero-circle"></div>
+
+    <div class="section5-left">
+      <div class="section5-content">
+        <h1 class="section5-h1" id="wine-name">Periquita 2024</h1>
+        <h2 class="section5-h2" id="wine-type">Red Wine</h2>
+        <p class="section5-p" id="wine-description">A classic Portuguese red with smooth fruit, soft tannins and an easy, elegant profile rooted in the Setúbal Peninsula tradition.</p>
+        <ul class="section5-list">
+          <li>
+            <img src="field.svg" alt="" />
+            <p id="wine-region">Península de Setúbal, Portugal</p>
+          </li>
+          <li>
+            <img src="grape.svg" alt="" />
+            <p id="wine-casta">Castelão, Trincadeira, Aragonez</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section5-right">
+      <button class="carousel-nav-btn" id="prev-btn"><p>previous</p></button>
+      <div class="section5-bottle-wrapper">
+        <img src="periquita-2024.png" alt="Wine bottle" class="section5-bottle" id="bottle-a" />
+        <img src="" alt="Wine bottle" class="section5-bottle" id="bottle-b" />
+      </div>
+      <button class="carousel-nav-btn" id="next-btn"><p>next</p></button>
+    </div>
+  </section>
+  <section class="section7">
+    <div class="hero-circle"></div>
+
+    <div class="section7-form-wrapper">
+      <h1 class="section7-h1">Reserve já!</h1>
+      <form class="section7-form">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Telefone</label>
+          <input type="tel" id="phone" name="phone" />
+        </div>
+        <div class="form-group">
+          <label for="message">Mensagem</label>
+          <textarea id="message" name="message"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary section7-submit">confirmar</button>
+      </form>
+    </div>
+
+    <div class="section7-footer">
+      <img src="footer.png" alt="" />
+    </div>
+  </section>
+  <script>
+    const wines = [
+      {
+        name: 'Periquita 2024',
+        type: 'Red Wine',
+        description: 'A classic Portuguese red with smooth fruit, soft tannins and an easy, elegant profile rooted in the Setúbal Peninsula tradition.',
+        region: 'Península de Setúbal, Portugal',
+        casta: 'Castelão, Trincadeira, Aragonez',
+        image: 'periquita-2024.png'
+      },
+      {
+        name: 'Periquita Reserva 2023',
+        type: 'Red Wine',
+        description: 'A richer reserve expression of Periquita, combining ripe red fruit, subtle oak and a structured finish made for refined dining moments.',
+        region: 'Península de Setúbal, Portugal',
+        casta: 'Castelão, Touriga Nacional, Touriga Francesa',
+        image: 'periquita-reserva.png'
+      },
+      {
+        name: 'Lancers Rosé',
+        type: 'Rosé',
+        description: 'A fresh and easy-drinking Portuguese rosé with bright red fruit, a light body and a vibrant character designed to be served chilled.',
+        region: 'Portugal',
+        casta: 'Castelão, Trincadeira, Aragonez',
+        image: 'lancers-rose.png'
+      },
+      {
+        name: 'João Pires',
+        type: 'White Wine',
+        description: 'A fragrant white wine with floral notes, citrus freshness and a soft mineral touch, showcasing the elegance of Moscatel from Setúbal.',
+        region: 'Península de Setúbal, Portugal',
+        casta: 'Moscatel de Setúbal',
+        image: 'joao-pires.jpeg'
+      },
+      {
+        name: 'Muscatel Alambre',
+        type: 'Fortified Wine',
+        description: "A golden Moscatel with rich aromas of orange peel, honey and dried fruit, offering a smooth and expressive taste of Setúbal's wine heritage.",
+        region: 'Península de Setúbal, Portugal',
+        casta: 'Moscatel de Setúbal',
+        image: 'alambre.jpeg'
+      },
+      {
+        name: 'Lancers Sangria',
+        type: 'Sangria',
+        description: 'A lively Portuguese sangria with red fruit, citrus notes and a refreshing finish, made for relaxed moments and shared celebrations.',
+        region: 'Portugal',
+        casta: 'Red wine blend with natural fruit flavours',
+        image: 'lancers-sangria.png'
+      }
+    ];
+
+    let currentIndex = 0;
+    let isAnimating = false;
+
+    const bottleA = document.getElementById('bottle-a');
+    const bottleB = document.getElementById('bottle-b');
+    const elName = document.getElementById('wine-name');
+    const elType = document.getElementById('wine-type');
+    const elDesc = document.getElementById('wine-description');
+    const elRegion = document.getElementById('wine-region');
+    const elCasta = document.getElementById('wine-casta');
+
+    let activeBottle = bottleA;
+    let inactiveBottle = bottleB;
+
+    bottleB.style.opacity = '0';
+
+    function updateText(wine) {
+      elName.textContent = wine.name;
+      elType.textContent = wine.type;
+      elDesc.textContent = wine.description;
+      elRegion.textContent = wine.region;
+      elCasta.textContent = wine.casta;
+    }
+
+    function animateText() {
+      [elName, elType, elDesc, elRegion, elCasta].forEach((el, i) => {
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = `textReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${i * 50}ms both`;
+      });
+    }
+
+    function navigate(direction) {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      const nextIndex = (currentIndex + direction + wines.length) % wines.length;
+      const nextWine = wines[nextIndex];
+      const easing = 'cubic-bezier(0.16, 1, 0.3, 1)';
+      const duration = 600;
+
+      inactiveBottle.src = nextWine.image;
+      inactiveBottle.style.transition = 'none';
+      inactiveBottle.style.transform = direction === 1 ? 'translateX(160px)' : 'translateX(-160px)';
+      inactiveBottle.style.opacity = '0';
+
+      void inactiveBottle.offsetWidth;
+
+      activeBottle.style.transition = `transform ${duration}ms ${easing}, opacity ${duration}ms ${easing}`;
+      inactiveBottle.style.transition = `transform ${duration}ms ${easing}, opacity ${duration}ms ${easing}`;
+
+      activeBottle.style.transform = direction === 1 ? 'translateX(-160px)' : 'translateX(160px)';
+      activeBottle.style.opacity = '0';
+      inactiveBottle.style.transform = 'translateX(0)';
+      inactiveBottle.style.opacity = '1';
+
+      setTimeout(() => {
+        updateText(nextWine);
+        animateText();
+      }, 200);
+
+      setTimeout(() => {
+        activeBottle.style.transition = 'none';
+        activeBottle.style.transform = 'translateX(0)';
+
+        const temp = activeBottle;
+        activeBottle = inactiveBottle;
+        inactiveBottle = temp;
+
+        currentIndex = nextIndex;
+        isAnimating = false;
+      }, duration + 50);
+    }
+
+    document.getElementById('prev-btn').addEventListener('click', () => navigate(-1));
+    document.getElementById('next-btn').addEventListener('click', () => navigate(1));
+  </script>
+</body>
+</html>

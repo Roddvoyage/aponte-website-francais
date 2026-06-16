@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Ponte</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/globe.gl"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@400;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    @font-face {
+      font-family: 'NewTitle-Regular';
+      src: url('NewTitle-Regular.otf') format('truetype');
+    }
+
+        @font-face {
+      font-family: 'NewTitle-Medium';
+      src: url('NewTitle-Medium.otf') format('truetype');
+    }
+
+
+
+        @font-face {
+      font-family: 'NewTitle-Bold';
+      src: url('NewTitle-Bold.otf') format('truetype');
+    }
+
+
+
+
+
+
+
+
+
+    @font-face {
+      font-family: 'Barlow-Light';
+      src: url('Barlow-Light.ttf') format('truetype');
+      font-weight: 300;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #121415;
+      --foreground: #e5e5e5;
+      --accent: #D4A358;
+      --muted: #8d8b85;
+      --line: rgba(255, 255, 255, 0.2);
+      --overlay: rgba(18, 20, 21, 0.7);
+      --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+      --slide-duration: 1200ms;
+    }
+
+    html {
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #FFF6E8;
+      overflow-x: hidden;
+    }
+
+    .hero,
+    .section2,
+    .section3,
+    .section5,
+    .section7 {
+      scroll-snap-align: start;
+      height: 100vh;
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      background-color: #FFF6E8;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px;
+      height: 700px;
+      background-color: #F3F1EE;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-gradient-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100vw;
+      height: 80vh;
+      background: linear-gradient(to bottom, transparent 0%, #FFF6E8 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-left {
+      width: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 60px 80px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero-left-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 420px;
+    }
+
+    .hero-logo {
+      height: 50px;
+      margin-bottom: 28px;
+    }
+
+    .hero-h1 {
+      font-family: 'NewTitle-Medium';
+      font-weight: 400;
+      font-size: 48px;
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      background: linear-gradient(95deg, #BC2E27, #561512);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+
+
+      letter-spacing: 0.02em;
+
+      background-clip: text;
+      color: transparent;
+
+      mix-blend-mode: hard-light;
+
+      padding-top: 0.08em;
+      padding-bottom: 0.04em;
+      overflow: visible;
+    }
+
+    .hero-p {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 28px;
+      max-width: 360px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 400;
+      padding: 11px 22px;
+      border: none;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 4px 40px rgba(0, 0, 0, 0.18);
+      letter-spacing: 0.02em;
+      transition:
+        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 40px rgba(0, 0, 0, 0.24);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 40px rgba(0, 0, 0, 0.18);
+      transition-duration: 0.08s;
+    }
+
+    .btn-primary {
+      background-color: #BC2E27;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: #a32620;
+    }
+
+    .btn-secondary {
+      background-color: #fff;
+      color: #1a1a1a;
+    }
+
+    .btn-secondary:hover {
+      background-color: #ffffff;
+    }
+
+    .hero-right {
+      width: 50%;
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .hero-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 48px;
+      padding: 24px 80px;
+      z-index: 200;
+    }
+
+    .hero-nav a {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      color: #1a1a1a;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-nav a:hover {
+      color: #BC2E27;
+    }
+
+    .hero-nav--light a {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .hero-nav--light a:hover {
+      color: #D4A358;
+    }
+
+    /* ── Section 2 ── */
+    .section2 {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      background-color: #FFF6E8;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .section2-left {
+      width: 50%;
+      flex-shrink: 0;
+      z-index: 1;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .section2-left img {
+      width: auto;
+      height: 80%;
+      display: block;
+    }
+
+    .section2-right {
+      width: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 60px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section2-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 420px;
+    }
+
+    .section2-h1 {
+  font-family: 'NewTitle-Medium';
+      font-weight: 400;
+      font-size: 48px;
+      margin-bottom: 24px;
+            background: linear-gradient(95deg, #BC2E27, #561512);
+          line-height: 1;
+      margin-bottom: 25px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+
+  -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+
+      mix-blend-mode: hard-light;
+
+      padding-top: 0.08em;
+      padding-bottom: 0.04em;
+      overflow: visible;
+   }
+
+    .section2-p {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 16px;
+      max-width: 360px;
+    }
+
+    .section2-stats {
+      display: flex;
+      gap: 32px;
+      align-items: baseline;
+      margin-top: 8px;
+      margin-bottom: 28px;
+    }
+
+    .stat {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .stat-number {
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    /* ── Section 3 / Countries + Globe ── */
+    .section3 {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      width: 100%;
+      background-color: #121415;
+      color: var(--foreground);
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+    }
+
+    #section3Slideshow {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: #111;
+    }
+
+    #section3Slideshow .section3-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: translateX(0);
+      transition:
+        transform var(--slide-duration) var(--ease-cinematic),
+        opacity var(--slide-duration) var(--ease-cinematic);
+      will-change: transform, opacity;
+    }
+
+    #section3Slideshow .section3-slide.active {
+      opacity: 1;
+      transform: translateX(0);
+      z-index: 2;
+    }
+
+    #section3Slideshow .section3-slide-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 58% 50%, rgba(57, 2, 2, 0.2), transparent 30%),
+        linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(18,20,21,0.9));
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .section3-ui-layer {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: repeat(12, 1fr);
+      padding: 60px;
+      pointer-events: none;
+    }
+
+    .section3-ui-layer > * {
+      pointer-events: auto;
+    }
+
+    .section3-story-block {
+      grid-column: 1 / 5;
+      grid-row: 9 / 13;
+      align-self: end;
+      position: relative;
+      z-index: 20;
+      overflow: visible;
+    }
+
+    .section3-hashtag {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-family: 'Barlow-Light', sans-serif;
+    }
+
+    .section3-country-title {
+      font-size: 164px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 25px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-family: 'NewTitle-Regular';
+
+      background: linear-gradient(135deg, #ffffff 0%, #fbd99b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+
+      mix-blend-mode: hard-light;
+
+      padding-top: 0.08em;
+      padding-bottom: 0.04em;
+      overflow: visible;
+      will-change: opacity, transform, filter, font-size;
+      transition: font-size 0.7s var(--ease-cinematic);
+    }
+
+    .section3-country-title.long-country {
+      font-size: 104px;
+      line-height: 1.02;
+      max-width: 760px;
+    }
+
+    .section3-country-title.animate-title {
+      animation: section3CountryTitleIn 0.9s var(--ease-cinematic) both;
+    }
+
+    @keyframes section3CountryTitleIn {
+      0% {
+        opacity: 0;
+        transform: translateY(26px);
+        filter: blur(12px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    .section3-description {
+      font-family: 'Barlow-Light', sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #b0b0b0;
+      max-width: 360px;
+      font-weight: 300;
+    }
+
+    .section3-description.animate-copy {
+      animation: section3CopyIn 0.8s var(--ease-cinematic) both;
+    }
+
+    @keyframes section3CopyIn {
+      0% {
+        opacity: 0;
+        transform: translateY(14px);
+        filter: blur(8px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    .section3-cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+      color: #ffffff;
+      font-family: 'Barlow-Light', sans-serif;
+      font-weight: 400;
+      padding: 11px 22px;
+      border: 0.5px solid #ffffff;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 4px 40px rgba(0, 0, 0, 0.18);
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      margin-top: 28px;
+      transition:
+        background 0.35s var(--ease-cinematic),
+        color 0.35s var(--ease-cinematic),
+        border-color 0.35s var(--ease-cinematic);
+    }
+
+    .section3-cta-button:hover {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .section3-right-showcase {
+      grid-column: 9 / 13;
+      grid-row: 5 / 13;
+      align-self: end;
+      justify-self: end;
+      position: relative;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: flex-end;
+      gap: 0;
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .section3-globe-component {
+      position: relative;
+      z-index: 4;
+      width: min(330px, 28vw);
+      height: min(330px, 28vw);
+      pointer-events: auto;
+      margin-right: -8px;
+      margin-bottom: -4px;
+      opacity: 0.6;
+    }
+
+    .section3-globe-component::before {
+      content: "";
+      position: absolute;
+      inset: 5%;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.25);
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #section3Globe {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+    }
+
+    #section3Globe canvas {
+      display: block;
+    }
+
+    .section3-stats-block {
+      width: 100%;
+      text-align: right;
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+      display: flex;
+      flex-direction: row;
+      gap: 24px;
+      align-items: flex-end;
+      justify-content: flex-end;
+      position: relative;
+      z-index: 20;
+    }
+
+    .section3-stat-item {
+      margin-bottom: 25px;
+    }
+
+    .section3-stat-value {
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 4px;
+      font-family: 'NewTitle-Regular';
+      letter-spacing: 0.04em;
+
+      background: linear-gradient(135deg, #ffffff 0%, #fbd99b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+
+      mix-blend-mode: hard-light;
+    }
+
+    .section3-stat-value.animate-stat {
+      animation: section3StatIn 0.75s var(--ease-cinematic) both;
+    }
+
+    @keyframes section3StatIn {
+      0% {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(10px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    .section3-stat-label {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--muted);
+      font-weight: 700;
+      font-family: 'Barlow-Light', sans-serif;
+    }
+
+    .section3-country-nav {
+      grid-column: 5 / 9;
+      grid-row: 11 / 13;
+      align-self: center;
+      justify-self: center;
+      position: relative;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      pointer-events: auto;
+    }
+
+    .section3-country-arrow {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 248, 237, 0.42);
+      background: rgba(18, 20, 21, 0.22);
+      color: rgba(255, 248, 237, 0.86);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+    }
+
+    .section3-country-arrow:hover {
+      border-color: var(--accent);
+      background: rgba(212, 163, 88, 0.14);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .section3-country-arrow:active {
+      transform: translateY(0);
+    }
+
+    .section3-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.08;
+      background: url('https://grainy-gradients.vercel.app/noise.svg');
+    }
+
+    /* ── Section 5 ── */
+    .section5 {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      background-color: #FFF6E8;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .section5-left {
+      width: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 60px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section5-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 380px;
+    }
+
+    .section5-h1 {
+  font-family: 'NewTitle-Medium';
+      font-weight: 400;
+      font-size: 48px;
+      margin-bottom: 10px;
+            background: linear-gradient(95deg, #BC2E27, #561512);
+          line-height: 1;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+
+  -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+
+      mix-blend-mode: hard-light;
+
+      padding-top: 0.08em;
+      padding-bottom: 0.04em;
+      overflow: visible;
+    }
+
+    .section5-h2 {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      color: #1a1a1a;
+      text-transform: capitalize;
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+
+    .section5-p {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .section5-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section5-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section5-list li img {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      opacity: 0.6;
+    }
+
+    .section5-list li p {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .section5-right {
+      width: 30%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .carousel-nav-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 1px solid #bbb;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 200ms ease;
+      z-index: 2;
+    }
+
+    .carousel-nav-btn p {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 12px;
+      color: #555;
+      text-align: center;
+    }
+
+    .carousel-nav-btn:hover {
+      border-color: #BC2E27;
+    }
+
+    .carousel-nav-btn:hover p {
+      color: #BC2E27;
+    }
+
+    .section5-bottle-wrapper {
+      position: relative;
+      height: 60vh;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section5-bottle {
+      position: absolute;
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    @keyframes textReveal {
+      from {
+        transform: translateY(8px);
+        opacity: 0;
+        filter: blur(4px);
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+        filter: blur(0);
+      }
+    }
+
+    .reveal-on-view {
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(5px);
+      transition:
+        opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-on-view.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .reveal-from-right {
+      transform: translateX(60px);
+      filter: none;
+    }
+
+    .reveal-from-right.is-visible {
+      transform: translateX(0);
+      filter: none;
+    }
+
+    /* ── Section 7 ── */
+    .section7 {
+      position: relative;
+      background-color: #FFF6E8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      overflow: hidden;
+    }
+
+    .section7-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 80px;
+      padding: 100px 80px 10px;
+      margin-bottom: -160px;
+      width: 100%;
+      flex: 1;
+    }
+
+    .section7-copy {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 420px;
+    }
+
+    .section7-p {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.65;
+      max-width: 360px;
+    }
+
+    .section7-socials {
+      display: flex;
+      flex-direction: row;
+      gap: 16px;
+      margin-top: 28px;
+      align-items: center;
+    }
+
+    .section7-social-icon {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      opacity: 0.5;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .section7-social-icon:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .section7-form-wrapper {
+      flex: 1;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 420px;
+    }
+
+    .section7-h1 {
+      font-family: 'NewTitle-Medium';
+      font-weight: 400;
+      font-size: 48px;
+      margin-bottom: 20px;
+      background: linear-gradient(95deg, #BC2E27, #561512);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      mix-blend-mode: hard-light;
+      padding-top: 0.08em;
+      padding-bottom: 0.04em;
+      overflow: visible;
+    }
+
+    .section7-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 12px;
+      color: #888;
+      letter-spacing: 0.02em;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: rgba(0, 0, 0, 0.06);
+      border: none;
+      border-radius: 4px;
+      padding: 10px 14px;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      color: #1a1a1a;
+      outline: none;
+      width: 100%;
+    }
+
+    .form-group textarea {
+      height: 100px;
+      resize: vertical;
+    }
+
+    .section7-submit {
+      margin-top: 4px;
+      align-self: flex-start;
+    }
+
+    .section7-footer {
+      position: relative;
+      z-index: 0;
+      width: 100%;
+      margin-top: auto;
+      line-height: 0;
+    }
+
+    .section7-footer img {
+      width: 100%;
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      html {
+        scroll-snap-type: none;
+      }
+
+      .hero,
+      .section2,
+      .section5,
+      .section7 {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+      }
+
+      .hero-left,
+      .hero-right,
+      .section2-left,
+      .section2-right,
+      .section5-left,
+      .section5-right {
+        width: 100%;
+        padding: 40px 24px;
+      }
+
+      .hero-nav {
+        padding: 24px;
+        gap: 24px;
+      }
+
+      .section3 {
+        height: auto;
+        min-height: 100vh;
+      }
+
+      .section3-ui-layer {
+        min-height: 100vh;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 36px 22px;
+        gap: 28px;
+      }
+
+      .section3-story-block {
+        order: 1;
+        align-self: flex-start;
+      }
+
+      .section3-country-title {
+        font-size: clamp(72px, 22vw, 120px);
+        line-height: 1;
+        padding-top: 0.08em;
+      }
+
+      .section3-country-title.long-country {
+        font-size: clamp(48px, 14vw, 84px);
+      }
+
+      .section3-right-showcase {
+        order: 2;
+        width: 100%;
+        max-width: none;
+        align-items: flex-start;
+      }
+
+      .section3-globe-component {
+        width: min(340px, 86vw);
+        height: min(340px, 86vw);
+        align-self: center;
+        margin-right: 0;
+        margin-bottom: 0;
+      }
+
+      .section3-stats-block {
+        width: 100%;
+        text-align: left;
+        align-self: flex-start;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+      }
+
+      .section3-stat-value {
+        font-size: 48px;
+      }
+
+      .section3-country-nav {
+        order: 3;
+        align-self: center;
+        grid-column: auto;
+        grid-row: auto;
+        margin-top: -8px;
+      }
+
+      .section3-country-arrow {
+        width: 44px;
+        height: 44px;
+      }
+
+      .section7-content {
+        flex-direction: column;
+        padding: 60px 24px 40px;
+        gap: 48px;
+      }
+
+      .section7-copy,
+      .section7-form-wrapper {
+        max-width: none;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <section class="hero">
+    <nav class="hero-nav">
+      <a href="#">à propos</a>
+      <a href="#">boutique</a>
+      <a href="#">faq</a>
+      <a href="#">contact</a>
+    </nav>
+
+    <div class="hero-circle"></div>
+    <div class="hero-gradient-overlay"></div>
+
+    <div class="hero-left">
+      <div class="hero-left-content">
+        <img src="logo.png" alt="A Ponte Logo" class="hero-logo" />
+        <h1 class="hero-h1 reveal-on-view" data-reveal-delay="0">Le pont commercial et culturel entre le Portugal, le Canada et l'Afrique.</h1>
+        <p class="hero-p reveal-on-view" data-reveal-delay="120">A PONTE relie des vins portugais soigneusement sélectionnés à des restaurants, hôtels, distributeurs et nouveaux marchés internationaux grâce à l'exportation, au storytelling et à l'innovation digitale.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary">réservez maintenant</button>
+          <button class="btn btn-secondary">notre sélection</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right reveal-on-view reveal-from-right">
+      <img src="garrafas.png" alt="Wine bottles" />
+    </div>
+  </section>
+
+  <section class="section2">
+    <div class="hero-circle"></div>
+
+    <div class="section2-left">
+      <img src="plane-wine.png" alt="Pouring wine" />
+    </div>
+
+    <div class="section2-right">
+      <div class="section2-content">
+        <h1 class="section2-h1 reveal-on-view" data-reveal-delay="0">Du Portugal à votre table</h1>
+        <p class="section2-p reveal-on-view" data-reveal-delay="120">Le patrimoine viticole portugais repose sur des régions historiques, des cépages autochtones et des siècles de tradition vinicole.</p>
+        <p class="section2-p reveal-on-view" data-reveal-delay="200">Grâce à un processus d'exportation soigneusement organisé, de la sélection à la logistique, nous apportons des vins premium issus de producteurs portugais respectés aux restaurants, hôtels et distributeurs en Afrique et en Amérique du Nord.</p>
+        <div class="section2-stats">
+          <span class="stat"><span class="stat-number">8</span> pays</span>
+          <span class="stat"><span class="stat-number">20+</span> marques de vin</span>
+          <span class="stat"><span class="stat-number">9</span> partenariats</span>
+        </div>
+        <div class="hero-buttons">
+          <button class="btn btn-primary">réservez maintenant</button>
+          <button class="btn btn-secondary">notre sélection</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section3" id="markets">
+    <div id="section3Slideshow">
+      <div class="section3-slide active" id="countrySlideA" style="background-image: url('canada.avif')"></div>
+      <div class="section3-slide" id="countrySlideB"></div>
+      <div class="section3-slide-overlay"></div>
+    </div>
+
+    <div class="section3-grain"></div>
+
+    <main class="section3-ui-layer">
+      <section class="section3-story-block">
+        <div class="section3-hashtag" id="countryRegion">Amérique du Nord</div>
+
+        <h2 class="section3-country-title animate-title" id="countryTitle">CANADA</h2>
+
+        <p class="section3-description animate-copy" id="countryDescription">
+          A PONTE sélectionne des vins portugais premium auprès de producteurs reconnus et accompagne leur parcours d'exportation, reliant l'histoire à la distribution moderne.
+        </p>
+
+        <a href="#" class="section3-cta-button">Devenir partenaire</a>
+      </section>
+
+      <nav class="section3-country-nav" aria-label="Country navigation">
+        <button class="section3-country-arrow" id="prevCountry" type="button" aria-label="Previous country">
+          ←
+        </button>
+
+        <button class="section3-country-arrow" id="nextCountry" type="button" aria-label="Next country">
+          →
+        </button>
+      </nav>
+
+      <section class="section3-right-showcase">
+        <div class="section3-globe-component">
+          <div id="section3Globe"></div>
+        </div>
+
+        <div class="section3-stats-block">
+          <div class="section3-stat-item">
+            <div class="section3-stat-value" data-target="12" data-suffix="+">0+</div>
+            <div class="section3-stat-label">Marchés d'exportation</div>
+          </div>
+
+          <div class="section3-stat-item">
+            <div class="section3-stat-value" data-target="42" data-suffix="">0</div>
+            <div class="section3-stat-label">Villes partenaires</div>
+          </div>
+
+          <div class="section3-stat-item">
+            <div class="section3-stat-value" data-target="150" data-suffix="k">0k</div>
+            <div class="section3-stat-label">Références de vin</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <section class="section5">
+    <div class="hero-circle"></div>
+
+    <div class="section5-left">
+      <div class="section5-content">
+        <h1 class="section5-h1 reveal-on-view" id="wine-name" data-reveal-delay="0">Periquita 2024</h1>
+        <h2 class="section5-h2 reveal-on-view" id="wine-type" data-reveal-delay="80">Vin rouge</h2>
+        <p class="section5-p reveal-on-view" id="wine-description" data-reveal-delay="160">Un rouge portugais classique aux fruits souples, aux tanins délicats et au profil élégant, ancré dans la tradition de la péninsule de Setúbal.</p>
+        <ul class="section5-list">
+          <li>
+            <img src="field.svg" alt="" />
+            <p id="wine-region">Península de Setúbal, Portugal</p>
+          </li>
+          <li>
+            <img src="grape.svg" alt="" />
+            <p id="wine-casta">Castelão, Trincadeira, Aragonez</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section5-right">
+      <button class="carousel-nav-btn" id="prev-btn"><p>précédent</p></button>
+      <div class="section5-bottle-wrapper">
+        <img src="periquita-2024.png" alt="Wine bottle" class="section5-bottle" id="bottle-a" />
+        <img src="" alt="Wine bottle" class="section5-bottle" id="bottle-b" />
+      </div>
+      <button class="carousel-nav-btn" id="next-btn"><p>suivant</p></button>
+    </div>
+  </section>
+
+  <section class="section7">
+    <div class="hero-circle"></div>
+
+    <div class="section7-content">
+      <div class="section7-copy">
+        <h1 class="section7-h1 reveal-on-view" data-reveal-delay="0">Devenir partenaire</h1>
+        <p class="section7-p reveal-on-view" data-reveal-delay="100">Vous souhaitez vendre du vin portugais dans votre restaurant, hôtel, boutique ou point de distribution ? Contactez A PONTE pour explorer des opportunités de partenariat et faire découvrir des vins portugais soigneusement sélectionnés à votre marché.</p>
+        <div class="section7-socials reveal-on-view" data-reveal-delay="200">
+          <img src="facebook.png" alt="Facebook" class="section7-social-icon" />
+          <img src="instagram.png" alt="Instagram" class="section7-social-icon" />
+          <img src="twitter.png" alt="Twitter" class="section7-social-icon" />
+          <img src="tiktok.png" alt="TikTok" class="section7-social-icon" />
+          <img src="snapchat.png" alt="Snapchat" class="section7-social-icon" />
+          <img src="linkedin.png" alt="LinkedIn" class="section7-social-icon" />
+          <img src="whatsapp.png" alt="WhatsApp" class="section7-social-icon" />
+          <img src="youtube.png" alt="Youtube" class="section7-social-icon" />
+ </div>
+      </div>
+
+      <div class="section7-form-wrapper reveal-on-view" data-reveal-delay="80">
+        <form class="section7-form">
+          <div class="form-group">
+            <label for="name">Nom</label>
+            <input type="text" id="name" name="name" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" />
+          </div>
+          <div class="form-group">
+            <label for="phone">Téléphone</label>
+            <input type="tel" id="phone" name="phone" />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary section7-submit">envoyer</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="section7-footer">
+      <img src="footer.png" alt="" />
+    </div>
+  </section>
+
+  <script>
+    /* ── Section 3 / Country Globe Carousel ── */
+    window.addEventListener("DOMContentLoaded", () => {
+      const globeContainer = document.getElementById("section3Globe");
+      const countrySlideA = document.getElementById("countrySlideA");
+      const countrySlideB = document.getElementById("countrySlideB");
+      const countryRegion = document.getElementById("countryRegion");
+      const countryTitle = document.getElementById("countryTitle");
+      const countryDescription = document.getElementById("countryDescription");
+      const prevCountryButton = document.getElementById("prevCountry");
+      const nextCountryButton = document.getElementById("nextCountry");
+      const statValues = document.querySelectorAll(".section3-stat-value");
+
+      if (!globeContainer || !window.Globe) {
+        console.error("A PONTE globe container or Globe.GL library not found.");
+        return;
+      }
+
+      const OCEAN_COLOR = "rgba(255, 255, 255, 1)";
+      const COUNTRY_COLOR = "rgba(255, 227, 174, 1)";
+      const HIGHLIGHTED_COUNTRY_COLOR = "rgba(230, 51, 42, 1)";
+      const ARC_COLOR_START = "rgba(230, 51, 42, 1)";
+      const ARC_COLOR_END = "rgba(230, 51, 42, 1)";
+      const ATMOSPHERE_COLOR = "#000000";
+
+      const portugal = {
+        name: "Lisbon, Portugal",
+        country: "Portugal",
+        lat: 38.7223,
+        lng: -9.1393
+      };
+
+      const countries = [
+        {
+          title: "CANADA",
+          globeName: "Canada",
+          aliases: ["Canada"],
+          region: "Amérique du Nord",
+          image: "canada.avif",
+          lat: 45.4215,
+          lng: -75.6972,
+          view: { lat: 42, lng: -45, altitude: 2.05 },
+          longTitle: false,
+          description:
+            "A PONTE sélectionne des vins portugais premium auprès de producteurs reconnus et accompagne leur parcours d'exportation, reliant l'histoire à la distribution moderne."
+        },
+        {
+          title: "CAMEROUN",
+          globeName: "Cameroon",
+          aliases: ["Cameroon"],
+          region: "Afrique centrale",
+          image: "cameroon.jpg",
+          lat: 4.0511,
+          lng: 9.7679,
+          view: { lat: 12, lng: 2, altitude: 2.05 },
+          longTitle: false,
+          description:
+            "A PONTE relie les producteurs de vin portugais à des partenaires de confiance au Cameroun grâce à une sélection rigoureuse, une logistique maîtrisée et une livraison fiable."
+        },
+        {
+          title: "TCHAD",
+          globeName: "Chad",
+          aliases: ["Chad"],
+          region: "Afrique centrale",
+          image: "chade.webp",
+          lat: 12.1348,
+          lng: 15.0557,
+          view: { lat: 16, lng: 8, altitude: 2.05 },
+          longTitle: false,
+          description:
+            "A PONTE apporte des vins portugais sélectionnés au Tchad, en soutenant de nouvelles routes commerciales en Afrique centrale."
+        },
+        {
+          title: "GABON",
+          globeName: "Gabon",
+          aliases: ["Gabon"],
+          region: "Afrique centrale",
+          image: "gabao.webp",
+          lat: 0.4162,
+          lng: 9.4673,
+          view: { lat: 4, lng: 5, altitude: 2.05 },
+          longTitle: false,
+          description:
+            "A PONTE apporte le patrimoine viticole portugais au Gabon grâce à des sélections premium et un accompagnement fiable à l'exportation."
+        },
+        {
+          title: "GUINÉE ÉQUATORIALE",
+          globeName: "Equatorial Guinea",
+          aliases: ["Equatorial Guinea"],
+          region: "Afrique centrale",
+          image: "Guine-Equatorial.webp",
+          lat: 3.7504,
+          lng: 8.7371,
+          view: { lat: 4, lng: 4, altitude: 2.05 },
+          longTitle: false,
+          description:
+            "A PONTE introduit des vins portugais sélectionnés en Guinée équatoriale, en reliant producteurs, partenaires et nouveaux lieux de dégustation."
+        },
+        {
+          title: "RÉPUBLIQUE CENTRAFRICAINE",
+          globeName: "Central African Republic",
+          aliases: ["Central African Republic"],
+          region: "Afrique centrale",
+          image: "republica-central-africana.avif",
+          lat: 4.3947,
+          lng: 18.5582,
+          view: { lat: 8, lng: 10, altitude: 2.05 },
+          longTitle: true,
+          description:
+            "A PONTE accompagne l'arrivée des vins portugais en République centrafricaine grâce à des connexions d'exportation soigneusement établies."
+        },
+        {
+          title: "RÉPUBLIQUE DÉMOCRATIQUE DU CONGO",
+          globeName: "Democratic Republic of the Congo",
+          aliases: ["Democratic Republic of the Congo", "Democratic Republic of Congo"],
+          region: "Afrique centrale",
+          image: "republica-dominicana-do-congo.jpg",
+          lat: -4.4419,
+          lng: 15.2663,
+          view: { lat: 0, lng: 8, altitude: 2.05 },
+          longTitle: false,
+          description:
+            "A PONTE relie les vins portugais à de nouvelles opportunités en République démocratique du Congo grâce à la sélection, la logistique et la distribution."
+        },
+        {
+          title: "RÉPUBLIQUE DU CONGO",
+          globeName: "Republic of the Congo",
+          aliases: ["Republic of the Congo", "Congo"],
+          region: "Afrique centrale",
+          image: "republic-of-the-congo.jpg",
+          lat: -4.2634,
+          lng: 15.2429,
+          view: { lat: 0, lng: 8, altitude: 2.05 },
+          longTitle: true,
+          description:
+            "A PONTE apporte des vins portugais sélectionnés en République du Congo, en créant des ponts entre producteurs et partenaires commerciaux."
+        }
+      ];
+
+      let currentCountryIndex = 0;
+      let globe;
+      let loadedCountries = null;
+      let activeCountries = new Set(["Portugal", countries[currentCountryIndex].globeName]);
+      let activeSlide = countrySlideA;
+      let inactiveSlide = countrySlideB;
+      let isAnimatingSlide = false;
+
+      function createPlainTexture(color) {
+        const canvas = document.createElement("canvas");
+        canvas.width = 8;
+        canvas.height = 4;
+
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = color;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        return canvas.toDataURL();
+      }
+
+      function getActiveArc(country) {
+        return [
+          {
+            startLat: portugal.lat,
+            startLng: portugal.lng,
+            endLat: country.lat,
+            endLng: country.lng,
+            label: `Portugal → ${country.globeName}`
+          }
+        ];
+      }
+
+      function easeInOutCubic(t) {
+        return t < 0.5
+          ? 4 * t * t * t
+          : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function animateStats() {
+        statValues.forEach((stat) => {
+          const target = Number(stat.dataset.target);
+          const suffix = stat.dataset.suffix || "";
+          const duration = 1100;
+          const startTime = performance.now();
+
+          stat.classList.remove("animate-stat");
+          void stat.offsetWidth;
+          stat.classList.add("animate-stat");
+
+          function update(now) {
+            const progress = Math.min((now - startTime) / duration, 1);
+            const eased = easeInOutCubic(progress);
+            const value = Math.round(target * eased);
+
+            stat.textContent = `${value}${suffix}`;
+
+            if (progress < 1) {
+              requestAnimationFrame(update);
+            } else {
+              stat.textContent = `${target}${suffix}`;
+            }
+          }
+
+          requestAnimationFrame(update);
+        });
+      }
+
+      function animateCountryText() {
+        countryTitle.classList.remove("animate-title");
+        countryDescription.classList.remove("animate-copy");
+
+        void countryTitle.offsetWidth;
+        void countryDescription.offsetWidth;
+
+        countryTitle.classList.add("animate-title");
+        countryDescription.classList.add("animate-copy");
+      }
+
+      function animateCountryBackground(image, direction) {
+        if (isAnimatingSlide) return;
+        isAnimatingSlide = true;
+
+        const incomingStartX = direction === "next" ? "100%" : "-100%";
+        const outgoingEndX = direction === "next" ? "-100%" : "100%";
+
+        inactiveSlide.style.transition = "none";
+        inactiveSlide.style.backgroundImage = `url('${image}')`;
+        inactiveSlide.style.opacity = "1";
+        inactiveSlide.style.transform = `translateX(${incomingStartX})`;
+        inactiveSlide.style.zIndex = "3";
+
+        activeSlide.style.transition = "none";
+        activeSlide.style.opacity = "1";
+        activeSlide.style.transform = "translateX(0)";
+        activeSlide.style.zIndex = "2";
+
+        void inactiveSlide.offsetWidth;
+
+        inactiveSlide.style.transition =
+          "transform var(--slide-duration) var(--ease-cinematic), opacity var(--slide-duration) var(--ease-cinematic)";
+        activeSlide.style.transition =
+          "transform var(--slide-duration) var(--ease-cinematic), opacity var(--slide-duration) var(--ease-cinematic)";
+
+        requestAnimationFrame(() => {
+          inactiveSlide.style.transform = "translateX(0)";
+          inactiveSlide.style.opacity = "1";
+
+          activeSlide.style.transform = `translateX(${outgoingEndX})`;
+          activeSlide.style.opacity = "0";
+        });
+
+        setTimeout(() => {
+          activeSlide.classList.remove("active");
+          activeSlide.style.transition = "none";
+          activeSlide.style.opacity = "0";
+          activeSlide.style.transform = "translateX(0)";
+          activeSlide.style.zIndex = "1";
+
+          inactiveSlide.classList.add("active");
+          inactiveSlide.style.transition = "";
+          inactiveSlide.style.zIndex = "2";
+
+          const temp = activeSlide;
+          activeSlide = inactiveSlide;
+          inactiveSlide = temp;
+
+          isAnimatingSlide = false;
+        }, 1220);
+      }
+
+      function setActiveCountry(index, direction = "next") {
+        if (isAnimatingSlide) return;
+
+        currentCountryIndex = (index + countries.length) % countries.length;
+        const country = countries[currentCountryIndex];
+
+        countryTitle.textContent = country.title;
+        countryRegion.textContent = country.region;
+        countryDescription.textContent = country.description;
+
+        countryTitle.classList.toggle("long-country", country.longTitle);
+
+        animateCountryText();
+        animateStats();
+        animateCountryBackground(country.image, direction);
+
+        activeCountries = new Set(["Portugal", ...country.aliases]);
+
+        globe
+          .arcsData(getActiveArc(country))
+          .pointOfView(country.view, 1200);
+
+        if (loadedCountries) {
+          globe
+            .hexPolygonsData(loadedCountries.features)
+            .hexPolygonColor(feature => {
+              const name = feature.properties.name;
+
+              if (activeCountries.has(name)) {
+                return HIGHLIGHTED_COUNTRY_COLOR;
+              }
+
+              return COUNTRY_COLOR;
+            });
+        }
+      }
+
+      globe = Globe()
+        .width(globeContainer.offsetWidth)
+        .height(globeContainer.offsetHeight)
+        .backgroundColor("rgba(0,0,0,0)")
+        .globeImageUrl(createPlainTexture(OCEAN_COLOR))
+        .showAtmosphere(true)
+        .atmosphereColor(ATMOSPHERE_COLOR)
+        .atmosphereAltitude(0.2)
+        .arcsData(getActiveArc(countries[currentCountryIndex]))
+        .arcStartLat("startLat")
+        .arcStartLng("startLng")
+        .arcEndLat("endLat")
+        .arcEndLng("endLng")
+        .arcLabel("label")
+        .arcColor(() => [ARC_COLOR_START, ARC_COLOR_END])
+        .arcAltitude(0.28)
+        .arcStroke(1)
+        .arcDashLength(0.38)
+        .arcDashGap(1.7)
+        .arcDashInitialGap(() => Math.random())
+        .arcDashAnimateTime(2600);
+
+      globe(globeContainer);
+
+      const globeMaterial = globe.globeMaterial();
+      globeMaterial.transparent = false;
+      globeMaterial.opacity = 1;
+
+      globe.controls().autoRotate = false;
+      globe.controls().enableZoom = false;
+
+      globe.pointOfView(countries[currentCountryIndex].view, 1200);
+
+      fetch("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson")
+        .then(response => response.json())
+        .then(geojson => {
+          loadedCountries = geojson;
+
+          globe
+            .hexPolygonsData(loadedCountries.features)
+            .hexPolygonResolution(3)
+            .hexPolygonMargin(0.36)
+            .hexPolygonUseDots(true)
+            .hexPolygonColor(feature => {
+              const name = feature.properties.name;
+
+              if (activeCountries.has(name)) {
+                return HIGHLIGHTED_COUNTRY_COLOR;
+              }
+
+              return COUNTRY_COLOR;
+            });
+        });
+
+      prevCountryButton.addEventListener("click", () => {
+        setActiveCountry(currentCountryIndex - 1, "prev");
+      });
+
+      nextCountryButton.addEventListener("click", () => {
+        setActiveCountry(currentCountryIndex + 1, "next");
+      });
+
+      animateStats();
+
+      const section3EntryObserver = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          animateCountryText();
+          animateStats();
+        }
+      }, { threshold: 0.4 });
+      section3EntryObserver.observe(document.querySelector('.section3'));
+
+      window.addEventListener("resize", () => {
+        globe
+          .width(globeContainer.offsetWidth)
+          .height(globeContainer.offsetHeight);
+      });
+    });
+
+    /* ── Section 5 / Wine Carousel ── */
+    const wines = [
+      {
+        name: 'Periquita 2024',
+        type: 'Vin rouge',
+        description: 'Un rouge portugais classique aux fruits souples, aux tanins délicats et au profil élégant, ancré dans la tradition de la péninsule de Setúbal.',
+        region: 'Península de Setúbal, Portugal',
+        casta: 'Castelão, Trincadeira, Aragonez',
+        image: 'periquita-2024.png'
+      },
+      {
+        name: 'Periquita Reserva 2023',
+        type: 'Vin rouge',
+        description: 'Une expression Reserva plus intense de Periquita, mêlant fruits rouges mûrs, notes boisées subtiles et une finale structurée, idéale pour des moments de dégustation raffinés.',
+        region: 'Península de Setúbal, Portugal',
+        casta: 'Castelão, Touriga Nacional, Touriga Francesa',
+        image: 'periquita-reserva.png'
+      },
+      {
+        name: 'Lancers Rosé',
+        type: 'Rosé',
+        description: 'Un rosé portugais frais et facile à boire, aux notes de fruits rouges, au corps léger et au caractère vibrant, pensé pour être servi bien frais.',
+        region: 'Portugal',
+        casta: 'Castelão, Trincadeira, Aragonez',
+        image: 'lancers-rose.png'
+      },
+      {
+        name: 'João Pires',
+        type: 'Vin blanc',
+        description: 'Un vin blanc parfumé aux notes florales, à la fraîcheur d\'agrumes et à la touche minérale délicate, révélant l\'élégance du Moscatel de Setúbal.',
+        region: 'Península de Setúbal, Portugal',
+        casta: 'Moscatel de Setúbal',
+        image: 'joao-pires.png'
+      },
+      {
+        name: 'Muscatel Alambre',
+        type: 'Vin fortifié',
+        description: "Un Moscatel doré aux arômes riches d'écorce d'orange, de miel et de fruits secs, offrant une expression douce et généreuse du patrimoine viticole de Setúbal.",
+        region: 'Península de Setúbal, Portugal',
+        casta: 'Moscatel de Setúbal',
+        image: 'alambre.png'
+      },
+      {
+        name: 'Lancers Sangria',
+        type: 'Sangria',
+        description: 'Une sangria portugaise vive, aux fruits rouges, aux notes d\'agrumes et à la finale rafraîchissante, pensée pour les moments conviviaux et les célébrations partagées.',
+        region: 'Portugal',
+        casta: 'Red wine blend with natural fruit flavours',
+        image: 'lancers-sangria.png'
+      }
+    ];
+
+    let currentIndex = 0;
+    let isAnimating = false;
+
+    const bottleA = document.getElementById('bottle-a');
+    const bottleB = document.getElementById('bottle-b');
+    const elName = document.getElementById('wine-name');
+    const elType = document.getElementById('wine-type');
+    const elDesc = document.getElementById('wine-description');
+    const elRegion = document.getElementById('wine-region');
+    const elCasta = document.getElementById('wine-casta');
+
+    let activeBottle = bottleA;
+    let inactiveBottle = bottleB;
+
+    bottleB.style.opacity = '0';
+
+    function updateText(wine) {
+      elName.textContent = wine.name;
+      elType.textContent = wine.type;
+      elDesc.textContent = wine.description;
+      elRegion.textContent = wine.region;
+      elCasta.textContent = wine.casta;
+    }
+
+    function animateText() {
+      [elName, elType, elDesc, elRegion, elCasta].forEach((el, i) => {
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = `textReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${i * 50}ms both`;
+      });
+    }
+
+    function navigate(direction) {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      const nextIndex = (currentIndex + direction + wines.length) % wines.length;
+      const nextWine = wines[nextIndex];
+      const easing = 'cubic-bezier(0.16, 1, 0.3, 1)';
+      const duration = 600;
+
+      inactiveBottle.src = nextWine.image;
+      inactiveBottle.style.transition = 'none';
+      inactiveBottle.style.transform = direction === 1 ? 'translateX(160px)' : 'translateX(-160px)';
+      inactiveBottle.style.opacity = '0';
+
+      void inactiveBottle.offsetWidth;
+
+      activeBottle.style.transition = `transform ${duration}ms ${easing}, opacity ${duration}ms ${easing}`;
+      inactiveBottle.style.transition = `transform ${duration}ms ${easing}, opacity ${duration}ms ${easing}`;
+
+      activeBottle.style.transform = direction === 1 ? 'translateX(-160px)' : 'translateX(160px)';
+      activeBottle.style.opacity = '0';
+      inactiveBottle.style.transform = 'translateX(0)';
+      inactiveBottle.style.opacity = '1';
+
+      setTimeout(() => {
+        updateText(nextWine);
+        animateText();
+      }, 200);
+
+      setTimeout(() => {
+        activeBottle.style.transition = 'none';
+        activeBottle.style.transform = 'translateX(0)';
+
+        const temp = activeBottle;
+        activeBottle = inactiveBottle;
+        inactiveBottle = temp;
+
+        currentIndex = nextIndex;
+        isAnimating = false;
+      }, duration + 50);
+    }
+
+    document.getElementById('prev-btn').addEventListener('click', () => navigate(-1));
+    document.getElementById('next-btn').addEventListener('click', () => navigate(1));
+
+    /* ── Reveal on View ── */
+    (function () {
+      const section5TextEls = [elName, elType, elDesc, elRegion, elCasta];
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const revealEls = entry.target.querySelectorAll('.reveal-on-view');
+
+          if (entry.isIntersecting) {
+            revealEls.forEach(el => {
+              el.style.transitionDelay = (el.dataset.revealDelay || 0) + 'ms';
+              el.classList.add('is-visible');
+            });
+          } else {
+            revealEls.forEach(el => {
+              if (section5TextEls.includes(el)) {
+                el.style.animation = '';
+              }
+              el.style.transitionDelay = '0ms';
+              el.classList.remove('is-visible');
+            });
+          }
+        });
+      }, { threshold: 0.25 });
+
+      document.querySelectorAll('.hero, .section2, .section5, .section7').forEach(s => {
+        observer.observe(s);
+      });
+
+      const nav = document.querySelector('.hero-nav');
+      const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          nav.classList.toggle('hero-nav--light', entry.isIntersecting);
+        });
+      }, { threshold: 0.5 });
+      navObserver.observe(document.querySelector('.section3'));
+    })();
+  </script>
+</body>
+</html>

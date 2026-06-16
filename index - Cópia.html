@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centered Curved Mask Carousel</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #f5f0e8;
+      --slide-w: 300px;
+      --slide-h: 400px;
+      --gap: 20px;
+      --visible-count: 5; /* desktop: odd number */
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .carousel-section {
+      width: 100%;
+      min-height: 560px;
+      background: var(--bg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      padding: 0 20px;
+    }
+
+    .carousel-wrapper {
+      width: min(
+        calc((var(--slide-w) * var(--visible-count)) + (var(--gap) * (var(--visible-count) - 1))),
+        100%
+      );
+      height: var(--slide-h);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Top curve */
+    .carousel-wrapper::before {
+      content: "";
+      position: absolute;
+      width: 250%;
+      height: 1000px;
+      background: var(--bg);
+      border-radius: 50%;
+      top: -950px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Bottom curve */
+    .carousel-wrapper::after {
+      content: "";
+      position: absolute;
+      width: 250%;
+      height: 1000px;
+      background: var(--bg);
+      border-radius: 50%;
+      bottom: -950px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .left-gradient,
+    .right-gradient {
+      position: absolute;
+      top: 0;
+      width: 24%;
+      height: 100%;
+      z-index: 3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .left-gradient {
+      left: 0;
+      background: linear-gradient(
+        to right,
+        rgba(245, 240, 232, 1),
+        rgba(245, 240, 232, 0)
+      );
+    }
+
+    .right-gradient {
+      right: 0;
+      background: linear-gradient(
+        to left,
+        rgba(245, 240, 232, 1),
+        rgba(245, 240, 232, 0)
+      );
+    }
+
+    .prev,
+    .next {
+      pointer-events: auto;
+      width: 0;
+      height: 0;
+      background: transparent;
+      cursor: pointer;
+      transition: all 200ms ease-in-out;
+      border: none;
+      padding: 0;
+    }
+
+    .prev {
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      border-right: 18px solid rgba(184, 74, 26, 0.45);
+    }
+
+    .next {
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      border-left: 18px solid rgba(184, 74, 26, 0.45);
+    }
+
+    .prev:hover {
+      border-right-color: rgba(184, 74, 26, 1);
+    }
+
+    .next:hover {
+      border-left-color: rgba(184, 74, 26, 1);
+    }
+
+    .carousel {
+      display: flex;
+      align-items: center;
+      gap: var(--gap);
+      transition: transform 900ms cubic-bezier(.66, 0, .52, .96);
+      will-change: transform;
+      z-index: 1;
+    }
+
+    .slide {
+      width: var(--slide-w);
+      height: var(--slide-h);
+      flex: 0 0 var(--slide-w);
+      overflow: hidden;
+      opacity: 0.25;
+      transform: scale(0.96);
+      transition: opacity 400ms ease, transform 400ms ease;
+      background: #ddd;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 1100px) {
+      :root {
+        --slide-w: 260px;
+        --slide-h: 350px;
+        --gap: 18px;
+        --visible-count: 3; /* still odd */
+      }
+
+      .carousel-wrapper::before,
+      .carousel-wrapper::after {
+        width: 300%;
+      }
+
+      .left-gradient,
+      .right-gradient {
+        width: 30%;
+      }
+    }
+
+    @media (max-width: 700px) {
+      :root {
+        --slide-w: 220px;
+        --slide-h: 300px;
+        --gap: 14px;
+        --visible-count: 3;
+      }
+
+      .left-gradient,
+      .right-gradient {
+        width: 26%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="carousel-section">
+    <div class="carousel-wrapper">
+      <div class="left-gradient">
+        <button class="prev" aria-label="Previous slide"></button>
+      </div>
+
+      <div class="right-gradient">
+        <button class="next" aria-label="Next slide"></button>
+      </div>
+
+      <div class="carousel" id="carousel">
+        <!-- IMPORTANT: odd total number of slides -->
+        <div class="slide">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&auto=format&fit=crop" alt="">
+        </div>
+
+        <div class="slide">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&auto=format&fit=crop" alt="">
+        </div>
+
+        <div class="slide">
+          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=900&auto=format&fit=crop" alt="">
+        </div>
+
+        <div class="slide">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=900&auto=format&fit=crop" alt="">
+        </div>
+
+        <div class="slide">
+          <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=900&auto=format&fit=crop" alt="">
+        </div>
+
+        <div class="slide">
+          <img src="https://images.unsplash.com/photo-1528127269322-539801943592?w=900&auto=format&fit=crop" alt="">
+        </div>
+
+        <div class="slide">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=900&auto=format&fit=crop" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const carousel = document.getElementById("carousel");
+      const nextButton = document.querySelector(".next");
+      const prevButton = document.querySelector(".prev");
+
+      let items = Array.from(carousel.children);
+      const totalItems = items.length;
+
+      // Since total is odd, this is a true center index
+      let currentIndex = Math.floor(totalItems / 2);
+
+      let isAnimating = false;
+      let autoSlideTimer = null;
+      let pauseTimer = null;
+
+      function updateActiveSlide() {
+        items.forEach((item, index) => {
+          item.classList.remove("active");
+          item.style.opacity = "0.25";
+          item.style.transform = "scale(0.96)";
+        });
+
+        items[currentIndex].classList.add("active");
+        items[currentIndex].style.opacity = "1";
+        items[currentIndex].style.transform = "scale(1)";
+      }
+
+      function moveCarousel(direction = "next", mode = "auto") {
+        if (isAnimating) return;
+        isAnimating = true;
+
+        const slideDuration = mode === "manual" ? 350 : 900;
+        const fadeDuration = mode === "manual" ? 80 : 300;
+
+        items[currentIndex].style.opacity = "0.25";
+        items[currentIndex].style.transform = "scale(0.96)";
+
+        setTimeout(() => {
+          const gap = parseInt(getComputedStyle(carousel).gap) || 20;
+          const slideDistance = items[0].offsetWidth + gap;
+
+          carousel.style.transition = `transform ${slideDuration}ms cubic-bezier(.66, 0, .52, .96)`;
+
+          if (direction === "next") {
+            carousel.style.transform = `translateX(-${slideDistance}px)`;
+          } else {
+            carousel.style.transform = `translateX(${slideDistance}px)`;
+          }
+
+          setTimeout(() => {
+            carousel.style.transition = "none";
+            carousel.style.transform = "translateX(0)";
+
+            if (direction === "next") {
+              const firstItem = items.shift();
+              carousel.appendChild(firstItem);
+              items.push(firstItem);
+            } else {
+              const lastItem = items.pop();
+              carousel.prepend(lastItem);
+              items.unshift(lastItem);
+            }
+
+            currentIndex = Math.floor(totalItems / 2);
+
+            requestAnimationFrame(() => {
+              updateActiveSlide();
+              isAnimating = false;
+            });
+          }, slideDuration);
+        }, fadeDuration);
+      }
+
+      function startAutoSlide() {
+        clearInterval(autoSlideTimer);
+        autoSlideTimer = setInterval(() => {
+          moveCarousel("next", "auto");
+        }, 3200);
+      }
+
+      function pauseAutoSlide() {
+        clearInterval(autoSlideTimer);
+        clearTimeout(pauseTimer);
+
+        pauseTimer = setTimeout(() => {
+          startAutoSlide();
+        }, 7000);
+      }
+
+      nextButton.addEventListener("click", function () {
+        moveCarousel("next", "manual");
+        pauseAutoSlide();
+      });
+
+      prevButton.addEventListener("click", function () {
+        moveCarousel("prev", "manual");
+        pauseAutoSlide();
+      });
+
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      carousel.addEventListener("touchstart", function (event) {
+        touchStartX = event.changedTouches[0].screenX;
+      });
+
+      carousel.addEventListener("touchend", function (event) {
+        touchEndX = event.changedTouches[0].screenX;
+
+        const distance = touchEndX - touchStartX;
+        const threshold = 50;
+
+        if (Math.abs(distance) > threshold) {
+          if (distance > 0) {
+            moveCarousel("prev", "manual");
+          } else {
+            moveCarousel("next", "manual");
+          }
+
+          pauseAutoSlide();
+        }
+      });
+
+      updateActiveSlide();
+      startAutoSlide();
+    });
+  </script>
+</body>
+</html>
