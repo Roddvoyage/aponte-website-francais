@@ -237,6 +237,7 @@
       object-fit: cover;
       object-position: center;
       display: block;
+      overflow: visible;
     }
 
     .hero-nav {
@@ -272,6 +273,93 @@
 
     .hero-nav--light a:hover {
       color: #D4A358;
+    }
+
+    /* ── Burger button (hidden on desktop) ── */
+    .nav-burger {
+      display: none;
+    }
+
+    /* ── Nav drawer (hidden by default) ── */
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 300px;
+      max-width: 85vw;
+      height: 100%;
+      z-index: 500;
+      background: linear-gradient(160deg, #BC2E27 0%, #3A0D0A 100%);
+      display: flex;
+      flex-direction: column;
+      padding: 80px 40px 60px;
+      transition: right 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: -8px 0 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .nav-drawer--open {
+      right: 0;
+    }
+
+    .nav-drawer-close {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      background: transparent;
+      border: none;
+      color: rgba(255, 248, 237, 0.65);
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-drawer-close:hover {
+      color: rgba(255, 248, 237, 1);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .nav-drawer-links a {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 26px;
+      color: rgba(255, 248, 237, 0.85);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+
+    .nav-drawer-links a:hover {
+      color: rgba(255, 248, 237, 1);
+    }
+
+    .nav-drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 499;
+      backdrop-filter: blur(2px);
+    }
+
+    .nav-drawer-backdrop--visible {
+      display: block;
+    }
+
+
+    .mobile-image{
+      display: none;
     }
 
     /* ── Section 2 ── */
@@ -679,6 +767,10 @@
       pointer-events: auto;
     }
 
+    .section3-country-nav-mobile {
+      display: none;
+    }
+
     .section3-country-arrow {
       width: 48px;
       height: 48px;
@@ -788,8 +880,19 @@
       flex-direction: row;
       align-items: center;
       justify-content: center;
+    }
+
+    .terroir-logo-track {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
       gap: 40px;
       flex-wrap: wrap;
+    }
+
+    .terroir-logo-dupe {
+      display: none;
     }
 
     .terroir-selection-logo {
@@ -799,11 +902,17 @@
       max-width: 120px;
       object-fit: contain;
       opacity: 0.4;
+      flex-shrink: 0;
       transition: opacity 250ms ease;
     }
 
     .terroir-selection-logo:hover {
       opacity: 0.75;
+    }
+
+    @keyframes logoMarqueeMobile {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
     }
 
     /* ── Section 5 ── */
@@ -902,7 +1011,7 @@
     }
 
     .section5-right {
-      width: 30%;
+      width: 380px;
       display: flex;
       align-items: center;
       justify-content: flex-start;
@@ -1029,6 +1138,10 @@
       flex-direction: column;
       align-items: flex-start;
       max-width: 420px;
+    }
+
+    .section7-mobile-copy {
+      display: none;
     }
 
     .section7-p {
@@ -1391,14 +1504,110 @@
       filter: blur(4px) !important;
     }
 
+
+
+
+
+   @media (max-width: 1200px) {
+   .hero-right {
+      width: 50%;
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+      min-width: 600px;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+  }
+
+
+        @media (max-width: 1100px) {
+
+          .hero-left-content {
+      min-width: 360px;
+    }
+  
+
+
+        .section2-left img {
+      height: 60%;
+    }
+
+
+
+.section2-right {
+    padding: 60px 60px 60px 0px;
+}
+
+.section3-ui-layer{
+    padding: 40px;
+}
+
+
+        }
+
     @media (max-width: 900px) {
       html {
         scroll-snap-type: none;
       }
 
-      .hero,
-      .section2,
-      .section5,
+    .section2-right {
+        padding: 40px 40px 40px 0px;
+    }
+
+        .section2-left img {
+      height: 50%;
+    }
+
+      .section5{
+        flex-direction: column-reverse;
+        height: auto;
+        min-height: 100vh;
+                justify-content: center;
+      }
+
+      .section5-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 360px;
+}
+
+.section5-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+}
+
+
+    .section5-right {
+        width: 100%;
+        justify-content: center;
+        padding-bottom: 0;
+    }
+
+    .section5-bottle-wrapper {
+        height: 40vh;
+        width: 200px;
+        max-width: 200px;
+    }
+
+        .section5-left {
+        justify-content: center;
+    }
+
+    .section5-p {
+    text-align: center;
+}
+
       .section7 {
         flex-direction: column;
         height: auto;
@@ -1415,21 +1624,12 @@
         padding: 0;
       }
 
-      .terroir-selection-texts {
-        flex-direction: column;
-        gap: 16px;
-      }
-
       .terroir-selection-logos {
         gap: 24px;
       }
 
       .hero-left,
-      .hero-right,
-      .section2-left,
-      .section2-right,
-      .section5-left,
-      .section5-right {
+      .section5-left{
         width: 100%;
         padding: 40px 24px;
       }
@@ -1448,10 +1648,10 @@
         min-height: 100vh;
         height: auto;
         display: flex;
-        flex-direction: column;
+        flex-direction: column-reverse;
         justify-content: center;
-        padding: 36px 22px;
-        gap: 28px;
+        padding: 20px;
+        gap: 0px;
       }
 
       .section3-story-block {
@@ -1469,39 +1669,57 @@
         font-size: clamp(48px, 14vw, 84px);
       }
 
-      .section3-right-showcase {
+    .section3-right-showcase {
         order: 2;
         width: 100%;
         max-width: none;
-        align-items: flex-start;
-      }
+        align-items: flex-end;
+        flex-direction: row;
+    }
 
       .section3-globe-component {
-        width: min(340px, 86vw);
-        height: min(340px, 86vw);
+        width: min(240px, 86vw);
+        height: min(240px, 86vw);
         align-self: center;
         margin-right: 0;
         margin-bottom: 0;
       }
 
-      .section3-stats-block {
-        width: 100%;
+        .section3-stats-block {
+        width: auto;
         text-align: left;
         align-self: flex-start;
         flex-wrap: wrap;
-        justify-content: flex-start;
-      }
+        justify-content: flex-end;
+        gap: 20px;
+        flex-direction: column;
+        border: none;
+    }
+
+.section3-stat-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 140px;
+    margin-bottom: 0px;
+}
+      
 
       .section3-stat-value {
         font-size: 48px;
       }
 
       .section3-country-nav {
-        order: 3;
-        align-self: center;
-        grid-column: auto;
-        grid-row: auto;
-        margin-top: -8px;
+        display: none;
+      }
+
+      .section3-country-nav-mobile {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 16px;
+        width: 80vw;
+        justify-content: flex-end;
       }
 
       .section3-country-arrow {
@@ -1510,9 +1728,8 @@
       }
 
       .section7-content {
-        flex-direction: column;
         padding: 60px 24px 40px;
-        gap: 48px;
+        gap: 24px;
       }
 
       .section7-copy,
@@ -1521,12 +1738,365 @@
         width: 100%;
       }
     }
+
+
+
+
+    
+        @media (max-width: 800px) {
+
+              .section2-right {
+        width: 80%;
+        padding: 0px 0px 0px 40px;
+    }
+
+          .s2-right-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 420px;
+    width: 100%;
+    transform: translateY(-80px);
+}
+
+                .mobile-image{
+      display: flex;
+    height: 300px;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    }
+
+    .section2-left{
+      display: none;
+    }
+
+
+          .hero-left-content {
+      min-width: 310px;
+    }
+
+    .hero-right img {
+            margin-left: -60px;
+    }
+
+   .section2-left {
+      width: 45%;
+    }
+
+
+
+.section2-p {
+    max-width: 100%;
+}
+
+
+
+    .terroir-selection-logo {
+      max-height: 100px;
+      max-width: 80px;
+    }
+
+
+          .section7-content {
+        flex-direction: column-reverse;
+        padding: 60px 24px 40px;
+        gap: 48px;
+      }
+
+      .section7-footer {
+    margin-top: 120px;
+}
+
+        }
+
+
+    
+ @media (max-width: 640px) {
+
+      .mobile-image {
+        height: 240px;
+    }
+
+                  .section2-right {
+        padding: 0px 0px 0px 20px;
+    }
+
+
+      .section2-h1 {
+      font-size: 36px;
+   }
+
+       .terroir-selection-title {
+      font-size: 36px;
+    }
+
+      .terroir-selection-inner {
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .terroir-selection-texts {
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .terroir-col {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .terroir-selection-logos {
+        overflow: hidden;
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .terroir-logo-track {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 32px;
+        width: max-content;
+        animation: logoMarqueeMobile 18s linear infinite;
+      }
+
+      .terroir-logo-dupe {
+        display: block;
+      }
+
+      .terroir-selection-logo {
+        max-height: 32px;
+        max-width: 90px;
+      }
+
+      .section5-left{
+        justify-content: center;
+      }
+
+      .section5-right{
+width: 100%;
+justify-content: center;
+      }
+
+
+      .section5-bottle-wrapper {
+    height: 40vh;
+    width: 200px;
+        max-width: 200px;
+}
+
+
+
+    .section7-content {
+        padding: 120px 16px 40px;
+    }
+
+.section7-h1-desktop{
+display: none;
+}
+
+.section7-p-desktop{
+display: none;
+}
+
+      .section7-mobile-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0px;
+        width: 100%;
+        margin-bottom: 24px;
+      }
+
+      .section7-h1 {
+    font-size: 36px;
+}
+
+      /* ── Burger menu (mobile only) ── */
+      .hero-nav {
+        justify-content: space-between;
+        padding: 16px 20px;
+        gap: 0;
+      }
+
+      .hero-nav > a {
+        display: none;
+      }
+
+      .nav-burger {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 40px;
+        height: 40px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+      }
+
+      .nav-burger-bar {
+        display: block;
+        width: 22px;
+        height: 1.5px;
+        background: #1a1a1a;
+        border-radius: 1px;
+        transition: background 0.3s ease;
+      }
+
+      .hero-nav--light .nav-burger-bar {
+        background: rgba(255, 248, 237, 0.85);
+      }
+    }
+
+
+
+
+
+
+        @media (max-width: 460px) {
+
+    .hero-nav {
+        justify-content: space-between;
+        padding: 16px;
+        gap: 0;
+    }
+          
+      .hero-left,
+      .section2-right,
+      .section5-left {
+        width: 100%;
+        padding: 40px 16px;
+      }
+
+          .hero-left-content {
+      min-width: 280px;
+    }
+
+.section5-right {
+    gap: 0px;
+}
+
+        .hero-buttons {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .section-buttons{
+      flex-direction: row;
+    }
+
+
+
+    .hero-h1 {
+      font-size: 36px;
+    }
+
+        .section3-ui-layer {
+        padding: 16px;
+    }
+
+    .terroir-selection-section {
+        height: auto;
+        min-height: 100vh;
+        padding: 100px 16px 16px;
+    }
+    
+          .terroir-selection-logo {
+      max-height: 100px;
+      max-width: 120px;
+    }
+
+    .section7-footer img {
+    width: 200%;
+    display: block;
+}
+        }
+
+
+
+
+        @media (max-width: 400px) {
+
+
+    .hero-right img {
+      margin-left: -120px;
+opacity: 0.4;
+        transform: translateY(60px);
+    }
+
+    .mobile-image {
+        height: 200px;
+    }
+
+      .section3-globe-component {
+        width: min(200px, 86vw);
+        height: min(200px, 86vw);
+      }
+    
+          .section3-stats-block {
+        gap: 0px;
+            padding-top: 20px;
+    }
+
+    .section5-bottle-wrapper {
+        width: 160px;
+        max-width: 160px;
+        height: 35vh;
+    }
+
+    .section5-left {
+        width: 100%;
+        padding: 20px 16px;
+    }
+        }
+
+  @media (max-width: 320px) {
+
+.hero-gradient-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(to bottom, transparent 0%, #FFF6E8 90%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hero-left-content {
+        min-width: 240px;
+    }
+
+
+    .hero-p {
+    max-width: 360px;
+    width: 100%;
+    min-width: 100%;
+}
+  }
+
+
   </style>
 </head>
 
 <body>
   <section class="hero">
     <nav class="hero-nav">
+      <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false">
+        <span class="nav-burger-bar"></span>
+        <span class="nav-burger-bar"></span>
+        <span class="nav-burger-bar"></span>
+      </button>
       <a href="#" data-i18n="nav.about">à propos</a>
       <a href="#" data-i18n="nav.store">boutique</a>
       <a href="#" data-i18n="nav.faq">faq</a>
@@ -1559,7 +2129,7 @@
         <img src="logo.png" alt="A Ponte Logo" class="hero-logo" />
         <h1 class="hero-h1 reveal-on-view" data-reveal-delay="0" data-i18n="hero.heading">Le pont commercial et culturel entre le Portugal, le Canada et l'Afrique.</h1>
         <p class="hero-p reveal-on-view" data-reveal-delay="120" data-i18n="hero.paragraph">A PONTE relie des vins portugais soigneusement sélectionnés à des restaurants, hôtels, distributeurs et nouveaux marchés internationaux grâce à l'exportation, au storytelling et à l'innovation digitale.</p>
-        <div class="hero-buttons">
+        <div class="hero-buttons" id="section-buttons">
           <button class="btn btn-primary" data-i18n="hero.btnPrimary">réservez maintenant</button>
           <button class="btn btn-secondary" data-i18n="hero.btnSecondary">notre sélection</button>
         </div>
@@ -1635,6 +2205,9 @@
 
       </div>
     </div>
+        <div class="mobile-image">
+      <img src="wine-bottle.png" alt="bottle of wine" />
+    </div>
   </section>
 
   <section class="section3" id="markets">
@@ -1657,6 +2230,11 @@
         </p>
 
         <a href="#" class="section3-cta-button" data-i18n="section3.cta">Devenir partenaire</a>
+
+        <nav class="section3-country-nav-mobile" aria-label="Country navigation mobile">
+          <button class="section3-country-arrow" id="prevCountryMobile" type="button" aria-label="Previous country">←</button>
+          <button class="section3-country-arrow" id="nextCountryMobile" type="button" aria-label="Next country">→</button>
+        </nav>
       </section>
 
       <nav class="section3-country-nav" aria-label="Country navigation">
@@ -1709,11 +2287,18 @@
         </div>
       </div>
       <div class="terroir-selection-logos reveal-on-view" data-reveal-delay="280">
-        <img src="periquita-logo.png" alt="Periquita" class="terroir-selection-logo" />
-        <img src="joao-pires-logo.png" alt="João Pires" class="terroir-selection-logo" />
-        <img src="jmf-logo.png" alt="JMF" class="terroir-selection-logo" />
-        <img src="lancers-logo.png" alt="Lancers" class="terroir-selection-logo" />
-        <img src="alambre-logo.png" alt="Alambre" class="terroir-selection-logo" />
+        <div class="terroir-logo-track">
+          <img src="periquita-logo.png" alt="Periquita" class="terroir-selection-logo" />
+          <img src="joao-pires-logo.png" alt="João Pires" class="terroir-selection-logo" />
+          <img src="jmf-logo.png" alt="JMF" class="terroir-selection-logo" />
+          <img src="lancers-logo.png" alt="Lancers" class="terroir-selection-logo" />
+          <img src="alambre-logo.png" alt="Alambre" class="terroir-selection-logo" />
+          <img src="periquita-logo.png" alt="" aria-hidden="true" class="terroir-selection-logo terroir-logo-dupe" />
+          <img src="joao-pires-logo.png" alt="" aria-hidden="true" class="terroir-selection-logo terroir-logo-dupe" />
+          <img src="jmf-logo.png" alt="" aria-hidden="true" class="terroir-selection-logo terroir-logo-dupe" />
+          <img src="lancers-logo.png" alt="" aria-hidden="true" class="terroir-selection-logo terroir-logo-dupe" />
+          <img src="alambre-logo.png" alt="" aria-hidden="true" class="terroir-selection-logo terroir-logo-dupe" />
+        </div>
       </div>
     </div>
   </section>
@@ -1754,8 +2339,8 @@
 
     <div class="section7-content">
       <div class="section7-copy">
-        <h1 class="section7-h1 reveal-on-view" data-reveal-delay="0" data-i18n="section7.heading">Devenir partenaire</h1>
-        <p class="section7-p reveal-on-view" data-reveal-delay="100" data-i18n="section7.paragraph">Vous souhaitez vendre du vin portugais dans votre restaurant, hôtel, boutique ou point de distribution ? Contactez A PONTE pour explorer des opportunités de partenariat et faire découvrir des vins portugais soigneusement sélectionnés à votre marché.</p>
+        <h1 class="section7-h1 section7-h1-desktop reveal-on-view" data-reveal-delay="0" data-i18n="section7.heading">Devenir partenaire</h1>
+        <p class="section7-p reveal-on-view section7-p-desktop" data-reveal-delay="100" data-i18n="section7.paragraph">Vous souhaitez vendre du vin portugais dans votre restaurant, hôtel, boutique ou point de distribution ? Contactez A PONTE pour explorer des opportunités de partenariat et faire découvrir des vins portugais soigneusement sélectionnés à votre marché.</p>
         <blockquote class="section7-quote reveal-on-view" data-reveal-delay="160">
           <p data-i18n="section7.quote">"The Bridge is now operational. We don't just export terroirs; we share cultures. By combining wine and documentary filmmaking, we are opening an unprecedented and equitable trade route between continents."</p>
           <cite data-i18n="section7.quoteAuthor">— Alex Tchuenkam Toussido, Founder</cite>
@@ -1793,12 +2378,33 @@
           <button type="submit" class="btn btn-primary section7-submit" data-i18n="section7.submit">envoyer</button>
         </form>
       </div>
+            <div class="section7-mobile-copy">
+        <h1 class="section7-h1 reveal-on-view" data-reveal-delay="0" data-i18n="section7.heading">Devenir partenaire</h1>
+        <p class="section7-p reveal-on-view" data-reveal-delay="100" data-i18n="section7.paragraph">Nous accueillons les distributeurs, restaurants, hôtels, domaines viticoles, institutions et partenaires culturels prêts à participer à ce nouvel écosystème.</p>
+      </div>
     </div>
 
     <div class="section7-footer">
       <img src="footer.png" alt="" />
     </div>
   </section>
+
+  <!-- ── Mobile nav drawer ── -->
+  <div class="nav-drawer" id="navDrawer" aria-hidden="true">
+    <button class="nav-drawer-close" id="navDrawerClose" aria-label="Fermer le menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="1.5" y1="1.5" x2="16.5" y2="16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="16.5" y1="1.5" x2="1.5" y2="16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <nav class="nav-drawer-links">
+      <a href="#" data-i18n="nav.about">à propos</a>
+      <a href="#" data-i18n="nav.store">boutique</a>
+      <a href="#" data-i18n="nav.faq">faq</a>
+      <a href="#" data-i18n="nav.contact">contact</a>
+    </nav>
+  </div>
+  <div class="nav-drawer-backdrop" id="navDrawerBackdrop"></div>
 
   <script>
     /* ── i18n ── */
@@ -2302,6 +2908,21 @@
         setActiveCountry(currentCountryIndex + 1, "next");
       });
 
+      const prevCountryMobile = document.getElementById("prevCountryMobile");
+      const nextCountryMobile = document.getElementById("nextCountryMobile");
+
+      if (prevCountryMobile) {
+        prevCountryMobile.addEventListener("click", () => {
+          setActiveCountry(currentCountryIndex - 1, "prev");
+        });
+      }
+
+      if (nextCountryMobile) {
+        nextCountryMobile.addEventListener("click", () => {
+          setActiveCountry(currentCountryIndex + 1, "next");
+        });
+      }
+
       animateStats();
 
       const section3EntryObserver = new IntersectionObserver((entries) => {
@@ -2590,7 +3211,8 @@
         // Only act when section2 is the snapped section
         if (!s2Visible) return;
         const s2Top = section2El.offsetTop;
-        if (Math.abs(window.scrollY - s2Top) > 80) return;
+        // On desktop the snap keeps scrollY precise; on mobile skip this check
+        if (window.innerWidth > 900 && Math.abs(window.scrollY - s2Top) > 80) return;
 
         const goingDown = e.deltaY > 0;
 
@@ -2612,12 +3234,129 @@
           return;
         }
 
-        // All other cases: let scroll-snap handle it
+        // All other cases: let scroll-snap handle it (desktop) or mobile handler (≤900px)
       }, { passive: false });
+
+      /* ── expose internals so the mobile scroll handler can read/write state ── */
+      window.__s2 = {
+        get scrollLocked() { return scrollLocked; },
+        set scrollLocked(v) { scrollLocked = v; },
+        get s2Visible()    { return s2Visible;  },
+        get s2State()      { return s2State;    },
+        setS2State,
+        LOCK_MS
+      };
+    })();
+
+    /* ── Mobile / Tablet section scroll (≤ 900px) ── */
+    (function () {
+      var MOBILE_BP = 900;
+      var LOCK_MS   = 900;
+
+      var sections = [
+        document.querySelector('.hero'),
+        document.getElementById('section2'),
+        document.querySelector('.section3'),
+        document.querySelector('.terroir-selection-section'),
+        document.querySelector('.section5'),
+        document.querySelector('.section7')
+      ].filter(Boolean);
+
+      var mLocked    = false;
+      var touchStart = 0;
+
+      function isMobile() { return window.innerWidth <= MOBILE_BP; }
+
+      function nearestIdx() {
+        var best = 0, bestDist = Infinity;
+        sections.forEach(function (s, i) {
+          var d = Math.abs(s.getBoundingClientRect().top);
+          if (d < bestDist) { bestDist = d; best = i; }
+        });
+        return best;
+      }
+
+      function goTo(idx) {
+        var el = sections[Math.max(0, Math.min(idx, sections.length - 1))];
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function s2Locked() { return window.__s2 && window.__s2.scrollLocked; }
+
+      function handle(goingDown) {
+        if (mLocked || s2Locked()) return;
+
+        var s2 = window.__s2;
+        if (s2 && s2.s2Visible) {
+          // State transitions are handled by section2 IIFE first; if we reach here
+          // that handler fell through (escape cases: ecosystem→next, alliance→prev).
+          mLocked = true;
+          goTo(goingDown ? 2 : 0);
+          setTimeout(function () { mLocked = false; }, LOCK_MS);
+          return;
+        }
+
+        var cur  = nearestIdx();
+        var next = goingDown ? cur + 1 : cur - 1;
+        if (next < 0 || next >= sections.length) return;
+        mLocked = true;
+        goTo(next);
+        setTimeout(function () { mLocked = false; }, LOCK_MS);
+      }
+
+      window.addEventListener('wheel', function (e) {
+        if (!isMobile()) return;
+        e.preventDefault();
+        handle(e.deltaY > 0);
+      }, { passive: false });
+
+      window.addEventListener('touchstart', function (e) {
+        if (!isMobile()) return;
+        touchStart = e.touches[0].clientY;
+      }, { passive: true });
+
+      window.addEventListener('touchend', function (e) {
+        if (!isMobile()) return;
+        var dy = touchStart - e.changedTouches[0].clientY;
+        if (Math.abs(dy) < 50) return;
+        handle(dy > 0);
+      }, { passive: true });
     })();
 
     /* ── Initial language render ── */
     setLanguage(currentLang);
+
+    /* ── Mobile nav drawer ── */
+    (function () {
+      const burger   = document.getElementById('navBurger');
+      const drawer   = document.getElementById('navDrawer');
+      const backdrop = document.getElementById('navDrawerBackdrop');
+      const closeBtn = document.getElementById('navDrawerClose');
+
+      if (!burger || !drawer) return;
+
+      function openDrawer() {
+        drawer.classList.add('nav-drawer--open');
+        drawer.setAttribute('aria-hidden', 'false');
+        backdrop.classList.add('nav-drawer-backdrop--visible');
+        burger.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('nav-drawer--open');
+        drawer.setAttribute('aria-hidden', 'true');
+        backdrop.classList.remove('nav-drawer-backdrop--visible');
+        burger.setAttribute('aria-expanded', 'false');
+      }
+
+      burger.addEventListener('click', openDrawer);
+      closeBtn.addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+
+      drawer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeDrawer);
+      });
+    })();
   </script>
 </body>
 </html>
