@@ -2093,6 +2093,57 @@ opacity: 0.4;
   }
 
 
+  /* ── Contact Form: Validation & HubSpot Feedback ── */
+  .form-group .field-error {
+    display: block;
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    color: #BC2E27;
+    letter-spacing: 0.02em;
+    margin-top: 5px;
+    opacity: 0;
+    transform: translateY(-3px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    pointer-events: none;
+  }
+  .form-group .field-error.field-error--visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .form-group input.is-invalid,
+  .form-group textarea.is-invalid {
+    outline: 1px solid rgba(188, 46, 39, 0.5);
+    background: rgba(188, 46, 39, 0.035) !important;
+  }
+  .form-status {
+    display: none;
+    font-family: 'Barlow', sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+    padding: 11px 14px;
+    border-radius: 4px;
+    margin-top: 10px;
+  }
+  .form-status--visible { display: block; }
+  .form-status--success {
+    color: #2b6040;
+    background: rgba(43, 96, 64, 0.07);
+    border: 0.5px solid rgba(43, 96, 64, 0.22);
+  }
+  .form-status--error {
+    color: #BC2E27;
+    background: rgba(188, 46, 39, 0.05);
+    border: 0.5px solid rgba(188, 46, 39, 0.2);
+  }
+  .btn--sending {
+    opacity: 0.55;
+    cursor: not-allowed !important;
+    pointer-events: none;
+  }
+
   </style>
 </head>
 
@@ -2388,7 +2439,7 @@ opacity: 0.4;
       </div>
 
       <div class="section7-form-wrapper reveal-on-view" data-reveal-delay="80">
-        <form class="section7-form">
+        <form class="section7-form" id="partnerForm">
           <div class="form-group">
             <label for="name" data-i18n="section7.labelName">Nom</label>
             <input type="text" id="name" name="name" />
@@ -2399,7 +2450,7 @@ opacity: 0.4;
           </div>
           <div class="form-group">
             <label for="phone" data-i18n="section7.labelPhone">Téléphone</label>
-            <input type="tel" id="phone" name="phone" />
+            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+351 912 345 678" />
           </div>
           <div class="form-group">
             <label for="message" data-i18n="section7.labelMessage">Message</label>
@@ -2485,7 +2536,7 @@ opacity: 0.4;
           paragraph: "Nous accueillons les distributeurs, restaurants, hôtels, domaines viticoles, institutions et partenaires culturels prêts à participer à ce nouvel écosystème.",
           quote: "« Le Pont est désormais opérationnel. Nous n'exportons pas seulement des terroirs ; nous partageons des cultures. En combinant le vin et la réalisation documentaire, nous ouvrons une route commerciale inédite et équitable entre les continents. »",
           quoteAuthor: '— Alex Tchuenkam Toussido, Fondateur',
-          labelName: 'Nom', labelEmail: 'Email', labelPhone: 'Téléphone', labelMessage: 'Message',
+          labelName: 'Nom', labelEmail: 'Email', labelPhone: 'Téléphone / WhatsApp', labelMessage: 'Message',
           submit: 'envoyer'
         },
         countries: [
@@ -2550,7 +2601,7 @@ opacity: 0.4;
           paragraph: 'We welcome distributors, restaurants, hotels, wine estates, institutions, and cultural partners ready to participate in this new ecosystem.',
           quote: '"The Bridge is now operational. We don\'t just export terroirs; we share cultures. By combining wine and documentary filmmaking, we are opening an unprecedented and equitable trade route between continents."',
           quoteAuthor: '— Alex Tchuenkam Toussido, Founder',
-          labelName: 'Name', labelEmail: 'Email', labelPhone: 'Phone', labelMessage: 'Message',
+          labelName: 'Name', labelEmail: 'Email', labelPhone: 'Phone / WhatsApp', labelMessage: 'Message',
           submit: 'send'
         },
         countries: [
@@ -2615,7 +2666,7 @@ opacity: 0.4;
           paragraph: 'Recebemos distribuidores, restaurantes, hotéis, quintas e produtores de vinho, instituições e parceiros culturais prontos para participar neste novo ecossistema.',
           quote: '"A Ponte está agora operacional. Não exportamos apenas terroirs; partilhamos culturas. Ao combinar vinho e produção documental, estamos a abrir uma rota comercial inédita e equitativa entre continentes."',
           quoteAuthor: '— Alex Tchuenkam Toussido, Fundador',
-          labelName: 'Nome', labelEmail: 'Email', labelPhone: 'Telefone', labelMessage: 'Mensagem',
+          labelName: 'Nome', labelEmail: 'Email', labelPhone: 'Telefone / WhatsApp', labelMessage: 'Mensagem',
           submit: 'enviar'
         },
         countries: [
@@ -3517,6 +3568,167 @@ opacity: 0.4;
 
         /* zone === 's7' or beyond: native scroll stands */
       }, { passive: true });
+    })();
+
+    /* ── HubSpot Forms API Integration ── */
+    (function () {
+      var form      = document.getElementById('partnerForm');
+      var submitBtn = form ? form.querySelector('[type="submit"]') : null;
+      if (!form || !submitBtn) return;
+
+      /* Append status message element inside the form */
+      var statusEl = document.createElement('p');
+      statusEl.className = 'form-status';
+      form.appendChild(statusEl);
+
+      /* Phone: block invalid characters while typing */
+      var phoneEl = document.getElementById('phone');
+      if (phoneEl) {
+        phoneEl.addEventListener('keydown', function (e) {
+          var nav = ['Backspace','Delete','Tab','Enter','ArrowLeft','ArrowRight','Home','End'];
+          if (nav.indexOf(e.key) !== -1 || e.ctrlKey || e.metaKey) return;
+          if (!/^[\d +\-()\s]$/.test(e.key)) e.preventDefault();
+        });
+        phoneEl.addEventListener('input', function () {
+          var clean = this.value.replace(/[^\d +\-()\s]/g, '');
+          if (clean !== this.value) this.value = clean;
+        });
+      }
+
+      function showFieldError(el, msg) {
+        var errSpan = el.parentNode.querySelector('.field-error');
+        if (!errSpan) {
+          errSpan = document.createElement('span');
+          errSpan.className = 'field-error';
+          el.parentNode.appendChild(errSpan);
+        }
+        errSpan.textContent = msg;
+        errSpan.classList.add('field-error--visible');
+        el.classList.add('is-invalid');
+        function onInput() {
+          errSpan.classList.remove('field-error--visible');
+          el.classList.remove('is-invalid');
+          el.removeEventListener('input', onInput);
+        }
+        el.addEventListener('input', onInput);
+      }
+
+      function clearAllErrors() {
+        form.querySelectorAll('.field-error').forEach(function (s) {
+          s.classList.remove('field-error--visible');
+        });
+        form.querySelectorAll('.is-invalid').forEach(function (i) {
+          i.classList.remove('is-invalid');
+        });
+      }
+
+      function showStatus(type, msg) {
+        statusEl.textContent = msg;
+        statusEl.className   = 'form-status form-status--visible form-status--' + type;
+      }
+
+      function hideStatus() {
+        statusEl.className = 'form-status';
+      }
+
+      function getCookie(name) {
+        var m = document.cookie.match('(?:^|; )' + name + '=([^;]*)');
+        return m ? decodeURIComponent(m[1]) : null;
+      }
+
+      function validate(nameVal, emailVal, phoneVal, msgVal) {
+        var valid = true;
+        clearAllErrors();
+        hideStatus();
+        if (!nameVal) {
+          showFieldError(form.elements['name'], 'Name is required.');
+          valid = false;
+        }
+        if (!emailVal) {
+          showFieldError(form.elements['email'], 'Email is required.');
+          valid = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+          showFieldError(form.elements['email'], 'Please enter a valid email address.');
+          valid = false;
+        }
+        if (!phoneVal) {
+          showFieldError(form.elements['phone'], 'Phone number is required.');
+          valid = false;
+        } else if (!/^[\d +\-()\s]+$/.test(phoneVal)) {
+          showFieldError(form.elements['phone'], 'Please enter a valid phone number.');
+          valid = false;
+        }
+        if (!msgVal) {
+          showFieldError(form.elements['message'], 'Message is required.');
+          valid = false;
+        } else if (msgVal.length < 10) {
+          showFieldError(form.elements['message'], 'Message must be at least 10 characters.');
+          valid = false;
+        }
+        return valid;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var nameVal  = form.elements['name'].value.trim();
+        var emailVal = form.elements['email'].value.trim();
+        var phoneVal = form.elements['phone'].value.trim();
+        var msgVal   = form.elements['message'].value.trim();
+
+        if (!validate(nameVal, emailVal, phoneVal, msgVal)) return;
+
+        var hutk    = getCookie('hubspotutk');
+        var payload = {
+          fields: [
+            { name: 'firstname', value: nameVal  },
+            { name: 'email',     value: emailVal },
+            { name: 'phone',     value: phoneVal },
+            { name: 'message',   value: msgVal   }
+          ],
+          context: {
+            pageUri:  window.location.href,
+            pageName: document.title
+          }
+        };
+        if (hutk) payload.context.hutk = hutk;
+
+        var originalLabel = submitBtn.textContent;
+        submitBtn.textContent = '...';
+        submitBtn.classList.add('btn--sending');
+        submitBtn.disabled = true;
+
+        function resetBtn() {
+          submitBtn.textContent = originalLabel;
+          submitBtn.classList.remove('btn--sending');
+          submitBtn.disabled = false;
+        }
+
+        /* Submission notification recipients are configured inside HubSpot form settings, not in frontend code. */
+        fetch('https://api.hsforms.com/submissions/v3/integration/submit/148576395/49ae2e1a-2fdc-4777-b0fe-f2fb4b811f61', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify(payload)
+        })
+        .then(function (res) {
+          if (res.ok) {
+            showStatus('success', 'Thank you. Your message has been sent successfully.');
+            form.reset();
+            resetBtn();
+          } else {
+            res.json().then(function (data) {
+              console.error('[A PONTE] HubSpot error:', data);
+            }).catch(function () {});
+            showStatus('error', 'Something went wrong. Please try again or contact us directly.');
+            resetBtn();
+          }
+        })
+        .catch(function (err) {
+          console.error('[A PONTE] HubSpot network error:', err);
+          showStatus('error', 'Something went wrong. Please try again or contact us directly.');
+          resetBtn();
+        });
+      });
     })();
 
     /* ── Initial language render ── */
