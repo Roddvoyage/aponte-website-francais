@@ -1189,6 +1189,13 @@
       align-items: center;
     }
 
+    .section7-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
     .section7-social-icon {
       width: 20px;
       height: 20px;
@@ -2345,16 +2352,39 @@ opacity: 0.4;
           <p data-i18n="section7.quote">"The Bridge is now operational. We don't just export terroirs; we share cultures. By combining wine and documentary filmmaking, we are opening an unprecedented and equitable trade route between continents."</p>
           <cite data-i18n="section7.quoteAuthor">— Alex Tchuenkam Toussido, Founder</cite>
         </blockquote>
-        <div class="section7-socials reveal-on-view" data-reveal-delay="200">
-          <img src="facebook.png" alt="Facebook" class="section7-social-icon" />
-          <img src="instagram.png" alt="Instagram" class="section7-social-icon" />
-          <img src="twitter.png" alt="Twitter" class="section7-social-icon" />
-          <img src="tiktok.png" alt="TikTok" class="section7-social-icon" />
-          <img src="snapchat.png" alt="Snapchat" class="section7-social-icon" />
-          <img src="linkedin.png" alt="LinkedIn" class="section7-social-icon" />
-          <img src="whatsapp.png" alt="WhatsApp" class="section7-social-icon" />
-          <img src="youtube.png" alt="Youtube" class="section7-social-icon" />
- </div>
+<div class="section7-socials reveal-on-view" data-reveal-delay="200">
+  <a href="https://www.facebook.com/profile.php?id=61590629182695&locale=pt_PT" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+    <img src="facebook.png" alt="Facebook" class="section7-social-icon" />
+  </a>
+
+  <a href="https://www.instagram.com/pontelusocan/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+    <img src="instagram.png" alt="Instagram" class="section7-social-icon" />
+  </a>
+
+  <a href="https://x.com/pontelusocan" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+    <img src="twitter.png" alt="Twitter" class="section7-social-icon" />
+  </a>
+
+  <a href="https://www.tiktok.com/@pontelusocan" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+    <img src="tiktok.png" alt="TikTok" class="section7-social-icon" />
+  </a>
+
+  <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Snapchat">
+    <img src="snapchat.png" alt="Snapchat" class="section7-social-icon" />
+  </a>
+
+  <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+    <img src="linkedin.png" alt="LinkedIn" class="section7-social-icon" />
+  </a>
+
+  <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+    <img src="whatsapp.png" alt="WhatsApp" class="section7-social-icon" />
+  </a>
+
+  <a href="https://www.youtube.com/channel/UCiztdNwf6b01RM35DsBAjlQ" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+    <img src="youtube.png" alt="YouTube" class="section7-social-icon" />
+  </a>
+</div>
       </div>
 
       <div class="section7-form-wrapper reveal-on-view" data-reveal-delay="80">
@@ -3210,13 +3240,23 @@ opacity: 0.4;
 
         // Only act when section2 is the snapped section
         if (!s2Visible) return;
-        const s2Top = section2El.offsetTop;
-        // On desktop the snap keeps scrollY precise; on mobile skip this check
-        if (window.innerWidth > 900 && Math.abs(window.scrollY - s2Top) > 80) return;
+        // Desktop: scrollY must be near section2.offsetTop (snap keeps it precise).
+        // Mobile: section2 top must be at or near the viewport top — not still entering from below.
+        if (window.innerWidth > 900) {
+          if (Math.abs(window.scrollY - section2El.offsetTop) > 80) return;
+        } else {
+          if (section2El.getBoundingClientRect().top > 60) return;
+        }
 
         const goingDown = e.deltaY > 0;
 
         if (goingDown && s2State === 'alliance') {
+          // On mobile: only intercept once the user has scrolled to near section2's bottom.
+          // Before that point, let native scroll continue so the user can read through section2.
+          if (window.innerWidth <= 900) {
+            const s2Rect = section2El.getBoundingClientRect();
+            if (s2Rect.bottom > window.innerHeight + 80) return; // still entering — allow native
+          }
           // alliance → ecosystem (intercept scroll)
           e.preventDefault();
           scrollLocked = true;
@@ -3248,78 +3288,234 @@ opacity: 0.4;
       };
     })();
 
-    /* ── Mobile / Tablet section scroll (≤ 900px) ── */
+    /* ── Mobile / Tablet hybrid scroll (≤ 900px) ── */
     (function () {
       var MOBILE_BP = 900;
       var LOCK_MS   = 900;
 
-      var sections = [
-        document.querySelector('.hero'),
-        document.getElementById('section2'),
-        document.querySelector('.section3'),
-        document.querySelector('.terroir-selection-section'),
-        document.querySelector('.section5'),
-        document.querySelector('.section7')
-      ].filter(Boolean);
+      var heroEl    = document.querySelector('.hero');
+      var section2El = document.getElementById('section2');
+      var section3El = document.querySelector('.section3');
+      var terroirEl = document.querySelector('.terroir-selection-section');
+      var section5El = document.querySelector('.section5');
+      var section7El = document.querySelector('.section7');
+      // section6 does not exist in this project
 
-      var mLocked    = false;
-      var touchStart = 0;
+      var mLocked        = false;
+      var touchStartY    = 0;
+      var touchStartZone = 'hero';
 
       function isMobile() { return window.innerWidth <= MOBILE_BP; }
-
-      function nearestIdx() {
-        var best = 0, bestDist = Infinity;
-        sections.forEach(function (s, i) {
-          var d = Math.abs(s.getBoundingClientRect().top);
-          if (d < bestDist) { bestDist = d; best = i; }
-        });
-        return best;
-      }
-
-      function goTo(idx) {
-        var el = sections[Math.max(0, Math.min(idx, sections.length - 1))];
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-
       function s2Locked() { return window.__s2 && window.__s2.scrollLocked; }
 
-      function handle(goingDown) {
-        if (mLocked || s2Locked()) return;
+      /* Determine which section owns the current scroll position.
+         Uses offsetTop (document-relative, stable during animations) rather than
+         getBoundingClientRect so zone detection is not fooled by mid-animation layout. */
+      function getZone() {
+        if (window.__s2 && window.__s2.s2Visible) return 's2';
 
-        var s2 = window.__s2;
-        if (s2 && s2.s2Visible) {
-          // State transitions are handled by section2 IIFE first; if we reach here
-          // that handler fell through (escape cases: ecosystem→next, alliance→prev).
-          mLocked = true;
-          goTo(goingDown ? 2 : 0);
-          setTimeout(function () { mLocked = false; }, LOCK_MS);
-          return;
+        var scrollY   = window.scrollY;
+        var tolerance = window.innerHeight * 0.1;
+
+        var ordered = [
+          { el: heroEl,     id: 'hero'    },
+          { el: section3El, id: 's3'      },
+          { el: terroirEl,  id: 'terroir' },
+          { el: section5El, id: 's5'      },
+          { el: section7El, id: 's7'      }
+        ].filter(function (s) { return s.el; });
+
+        var current = 'hero';
+        for (var i = 0; i < ordered.length; i++) {
+          if (scrollY >= ordered[i].el.offsetTop - tolerance) {
+            current = ordered[i].id;
+          } else {
+            break;
+          }
         }
+        return current;
+      }
 
-        var cur  = nearestIdx();
-        var next = goingDown ? cur + 1 : cur - 1;
-        if (next < 0 || next >= sections.length) return;
+      /* True when scrollY has passed at least 80% of the terroir section height.
+         Triggers the snap to section5 only after the user has read most of the content. */
+      function nearBottomOfTerroir() {
+        if (!terroirEl) return false;
+        return (window.scrollY - terroirEl.offsetTop) >= terroirEl.offsetHeight * 0.80;
+      }
+
+      /* True when scrollY is within the first 15% of the terroir section.
+         Triggers snap back to section3 only when the user is near the entrance. */
+      function nearTopOfTerroir() {
+        if (!terroirEl) return false;
+        return (window.scrollY - terroirEl.offsetTop) <= terroirEl.offsetHeight * 0.15;
+      }
+
+      function snapTo(el) {
+        if (!el) return;
         mLocked = true;
-        goTo(next);
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         setTimeout(function () { mLocked = false; }, LOCK_MS);
       }
 
+      /* ── Wheel handler — can call preventDefault ── */
       window.addEventListener('wheel', function (e) {
         if (!isMobile()) return;
-        e.preventDefault();
-        handle(e.deltaY > 0);
+
+        /* Block wheel events while a snap animation or s2 state-change is in flight */
+        if (mLocked || s2Locked()) {
+          e.preventDefault();
+          return;
+        }
+
+        var goingDown = e.deltaY > 0;
+        var s2Vis     = window.__s2 && window.__s2.s2Visible;
+        var zone      = getZone();
+
+        /* ── Section 2 escape cases ──
+           The s2 IIFE handles alliance→ecosystem (near bottom, down) and
+           ecosystem→alliance (up) with its own preventDefault + lock.
+           We reach this block for the remaining fall-through cases:
+             - alliance + down + NOT near section2 bottom → allow native scroll
+             - ecosystem + down → snap to section3
+             - alliance/ecosystem + up → alliance falls through to native; ecosystem is
+               caught by s2 IIFE before reaching here */
+        if (s2Vis) {
+          if (goingDown) {
+            var s2Ref = window.__s2;
+            if (s2Ref && s2Ref.s2State === 'alliance') {
+              /* Section2 is visible but s2 IIFE fell through (s2Rect.top > 60px).
+                 Snap it into full-viewport alignment — the next separate scroll will
+                 then trigger the alliance → ecosystem text change. */
+              e.preventDefault();
+              snapTo(section2El);
+              return;
+            }
+            /* Ecosystem state fell through → snap to section3 */
+            e.preventDefault();
+            snapTo(section3El);
+          }
+          /* alliance + up: native scroll carries user back toward hero */
+          return;
+        }
+
+        /* ── Hero ── native scroll in both directions; no snap forced */
+        if (zone === 'hero') return;
+
+        /* ── Section 3 ── always intercept; no native scroll escape */
+        if (zone === 's3') {
+          e.preventDefault();
+          if (goingDown) snapTo(terroirEl);
+          else           snapTo(section2El);
+          return;
+        }
+
+        /* ── Terroir ── native scrolling within the section;
+           only snap at the two boundaries */
+        if (zone === 'terroir') {
+          if (goingDown && nearBottomOfTerroir()) {
+            e.preventDefault();
+            snapTo(section5El);
+            return;
+          }
+          if (!goingDown && nearTopOfTerroir()) {
+            e.preventDefault();
+            snapTo(section3El);
+            return;
+          }
+          /* Mid-section: no preventDefault — user can read the full content */
+          return;
+        }
+
+        /* ── Section 5 ── always intercept */
+        if (zone === 's5') {
+          e.preventDefault();
+          if (goingDown) snapTo(section7El);
+          else           snapTo(terroirEl);
+          return;
+        }
+
+        /* ── Section 7 / footer ── native scroll in both directions */
       }, { passive: false });
 
+      /* ── Touch handlers — passive; native scroll already happened by touchend ── */
       window.addEventListener('touchstart', function (e) {
         if (!isMobile()) return;
-        touchStart = e.touches[0].clientY;
+        touchStartY    = e.touches[0].clientY;
+        touchStartZone = getZone(); /* capture zone before native scroll shifts position */
       }, { passive: true });
 
       window.addEventListener('touchend', function (e) {
         if (!isMobile()) return;
-        var dy = touchStart - e.changedTouches[0].clientY;
-        if (Math.abs(dy) < 50) return;
-        handle(dy > 0);
+        if (mLocked || s2Locked()) return;
+
+        var dy = touchStartY - e.changedTouches[0].clientY;
+        if (Math.abs(dy) < 50) return; /* ignore taps / micro-movements */
+
+        var goingDown = dy > 0;
+        var zone      = touchStartZone;
+        var s2Vis     = window.__s2 && window.__s2.s2Visible;
+        var s2Ref     = window.__s2;
+
+        /* ── Section 2 touch handling ──
+           zone === 's2' catches the case where touch started in s2 but native scroll
+           moved the user far enough that s2Vis became false by touchend. */
+        if (s2Vis || zone === 's2') {
+          if (goingDown) {
+            var s2Rect    = section2El ? section2El.getBoundingClientRect() : null;
+            var stillInS2 = s2Rect && s2Rect.bottom > 0; /* section2 still partially in/below viewport */
+
+            if (!s2Ref || !stillInS2 || s2Ref.s2State === 'ecosystem') {
+              /* Swiped past section2, or already in ecosystem → snap to section3 */
+              snapTo(section3El);
+            } else {
+              /* Still inside section2, alliance state */
+              var nearS2Bottom = s2Rect.bottom <= window.innerHeight + 80;
+              if (nearS2Bottom) {
+                /* Near section2 bottom — transition to ecosystem */
+                s2Ref.scrollLocked = true;
+                s2Ref.setS2State('ecosystem', true);
+                setTimeout(function () { s2Ref.scrollLocked = false; }, s2Ref.LOCK_MS);
+              } else {
+                /* Not yet fully in view — snap section2 into full-viewport alignment */
+                snapTo(section2El);
+              }
+            }
+          } else {
+            /* Swiping up */
+            if (s2Ref && s2Ref.s2State === 'ecosystem') {
+              /* Ecosystem → alliance state change */
+              s2Ref.scrollLocked = true;
+              s2Ref.setS2State('alliance', true);
+              setTimeout(function () { s2Ref.scrollLocked = false; }, s2Ref.LOCK_MS);
+            }
+            /* Alliance + up: native scroll already moved toward hero — no correction */
+          }
+          return;
+        }
+
+        if (zone === 'hero') return;
+
+        if (zone === 's3') {
+          if (goingDown) snapTo(terroirEl);
+          else           snapTo(section2El);
+          return;
+        }
+
+        if (zone === 'terroir') {
+          /* Read current position — native scroll has already moved the page */
+          if (goingDown && nearBottomOfTerroir()) { snapTo(section5El); return; }
+          if (!goingDown && nearTopOfTerroir())   { snapTo(section3El); return; }
+          /* Mid-terroir swipe: let native result stand */
+          return;
+        }
+
+        if (zone === 's5') {
+          if (goingDown) snapTo(section7El);
+          else           snapTo(terroirEl);
+          return;
+        }
+
+        /* zone === 's7' or beyond: native scroll stands */
       }, { passive: true });
     })();
 
